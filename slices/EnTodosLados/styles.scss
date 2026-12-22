@@ -372,22 +372,10 @@
 
             .swiper-slide {
                 height: auto;
-                // Tarjetas parejas: el borde lo pone la tarjeta y se recorta
-                // el del recuadro de X.
                 @include responsive("menu-bp") {
                     position: relative;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    overflow: hidden;
-                    background: $white;
-                    border-radius: 10px;
                     .twitter-tweet {
-                        width: 100%;
                         margin: 0 !important;
-                    }
-                    iframe {
-                        clip-path: inset(2px round 12px);
                     }
                 }
             }

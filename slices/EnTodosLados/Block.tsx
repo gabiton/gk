@@ -52,6 +52,13 @@ function getValidTweetUrl(rawUrl: string) {
     }
 }
 
+function loadTweets() {
+    const xWindow = window as Window & {
+        twttr?: { widgets?: { load: () => void } };
+    };
+    xWindow.twttr?.widgets?.load();
+}
+
 function SliderArrow({
     direction,
     onClick,
@@ -107,6 +114,10 @@ export function Block({
     const kilometerAnimationFrameRef = useRef<number | null>(null);
     const videosSwiperRef = useRef<SwiperInstance | null>(null);
     const tweetsSwiperRef = useRef<SwiperInstance | null>(null);
+    const tweetsRef = useRef<HTMLDivElement | null>(null);
+    // X calcula el alto de cada tweet una sola vez: si cambia el ancho, se arman
+    // de nuevo.
+    const [tweetsVersion, setTweetsVersion] = useState(0);
     const kilometerDigits = kilometers.toLocaleString("es-AR");
     const tweetUrls = tweets
         .map(getValidTweetUrl)
@@ -164,6 +175,43 @@ export function Block({
             }
         };
     }, []);
+
+    // X termina de armar cada tweet más tarde: el alto del carrusel lo sigue.
+    useEffect(() => {
+        const swiper = tweetsSwiperRef.current;
+        if (!swiper) return;
+
+        const observer = new ResizeObserver(() => {
+            if (!swiper.destroyed) swiper.updateAutoHeight(300);
+        });
+        swiper.slides.forEach((slide) => observer.observe(slide));
+        return () => observer.disconnect();
+    }, [tweetUrls.length, tweetsVersion]);
+
+    useEffect(() => {
+        const element = tweetsRef.current;
+        if (!element) return;
+
+        let width = element.offsetWidth;
+        let timer = 0;
+        const observer = new ResizeObserver(() => {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(() => {
+                if (element.offsetWidth === width) return;
+                width = element.offsetWidth;
+                setTweetsVersion((version) => version + 1);
+            }, 300);
+        });
+        observer.observe(element);
+        return () => {
+            window.clearTimeout(timer);
+            observer.disconnect();
+        };
+    }, []);
+
+    useEffect(() => {
+        if (tweetsVersion > 0) loadTweets();
+    }, [tweetsVersion]);
 
     useEffect(() => {
         if (!activeVideo) return;
@@ -331,6 +379,7 @@ export function Block({
                 <div className="hr"></div>
 
                 <div
+                    ref={tweetsRef}
                     className={`EnTodosLados__tweets${
                         tweetUrls.length > 1
                             ? " EnTodosLados__tweets--slider"
@@ -346,11 +395,13 @@ export function Block({
                                 }
                             />
                             <Swiper
+                                key={tweetsVersion}
                                 modules={[Pagination]}
                                 onSwiper={(swiper) => {
                                     tweetsSwiperRef.current = swiper;
                                 }}
                                 pagination={{ clickable: true }}
+                                autoHeight
                                 slidesPerView={3}
                                 spaceBetween={24}
                                 breakpoints={{
@@ -384,19 +435,16 @@ export function Block({
                         </>
                     ) : (
                         tweetUrls.map((url) => (
-                            <div key={url}>{renderTweet(url)}</div>
+                            <div key={`${tweetsVersion}-${url}`}>
+                                {renderTweet(url)}
+                            </div>
                         ))
                     )}
                     {tweetUrls.length > 0 && (
                         <Script
                             src="https://platform.x.com/widgets.js"
                             strategy="lazyOnload"
-                            onReady={() => {
-                                const xWindow = window as Window & {
-                                    twttr?: { widgets?: { load: () => void } };
-                                };
-                                xWindow.twttr?.widgets?.load();
-                            }}
+                            onReady={loadTweets}
                         />
                     )}
                 </div>
