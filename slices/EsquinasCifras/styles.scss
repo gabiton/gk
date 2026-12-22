@@ -53,12 +53,12 @@ $coral: #f36767;
             border-bottom: 3px solid $coral;
             padding-bottom: 15px;
         }
-        span {
-            display: block;
+        .EsquinasCifras__number {
             font-size: rv(56px, 90px);
             font-weight: 100;
-            line-height: 1.1;
+            line-height: 1;
             letter-spacing: -0.02em;
+            margin-bottom: 0.1em;
         }
         p {
             color: $coral;

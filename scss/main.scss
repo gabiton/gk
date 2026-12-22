@@ -20,6 +20,7 @@
 @use "../components/Layout/Container/styles" as container-styles;
 @use "../components/Layout/Container/Content/styles" as content-styles;
 @use "../components/Layout/Container/Sidebar/styles" as sidebar-styles;
+@use "../components/Counter/styles" as counter-styles;
 @use "../components/Slider/styles" as slider-styles;
 @use "../components/VideoPopup/styles" as video-popup-styles;
 @use "../components/PhotoPopup/styles" as photo-popup-styles;
@@ -38,3 +39,5 @@
 @use "../slices/EsquinasCitas/styles" as EsquinasCitas;
 @use "../slices/EsquinasGaleria/styles" as EsquinasGaleria;
 @use "../slices/EsquinasSumate/styles" as EsquinasSumate;
+
+@use "./layout/motion";

@@ -1,6 +1,7 @@
 import type { Content } from "@prismicio/client";
 import type { SliceComponentProps } from "@prismicio/react";
 
+import { Counter } from "@/components/Counter";
 import { Container } from "@/components/Layout/Container";
 import { Slider } from "@/components/Slider";
 
@@ -36,7 +37,9 @@ const EsquinasCifras = ({ slice }: EsquinasCifrasProps) => {
                             <ul className="EsquinasCifras__grid" key={index}>
                                 {page.map((item, itemIndex) => (
                                     <li key={itemIndex}>
-                                        <span>{item.number}</span>
+                                        <div className="EsquinasCifras__number">
+                                            <Counter value={item.number || ""} />
+                                        </div>
                                         <p>{item.label}</p>
                                     </li>
                                 ))}

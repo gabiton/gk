@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../scss/main.scss";
 import { Header } from "@/components/Layout/Header";
 import { Footer } from "@/components/Layout/Footer";
+import { Motion } from "@/components/Motion";
 import { PrismicPreview } from "@prismicio/next";
 import { createClient, repositoryName } from "@/prismicio";
 import {
@@ -66,6 +67,7 @@ export default async function RootLayout({
                     menuItems={siteSettings.menuItems}
                     socialLinks={siteSettings.socialLinks}
                 />
+                <Motion />
                 <PrismicPreview repositoryName={repositoryName} />
             </body>
         </html>

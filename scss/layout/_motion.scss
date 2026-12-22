@@ -1,0 +1,150 @@
+@use "../block" as *;
+
+/* Movimiento de todo el sitio. Lo que depende del scroll está en components/Motion. */
+
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+// Sin moverlos: corridos, su sección podría recortarlos y no aparecerían nunca.
+@media screen {
+    [data-motion="pending"] {
+        opacity: 0;
+    }
+}
+
+// Marcos que recortan la foto con parallax.
+.HomeHero__bg,
+.EsquinasHero__bg,
+.HomeForm__bg,
+.SobreMi__content figure {
+    overflow: hidden;
+}
+
+@keyframes motion-rise {
+    from {
+        opacity: 0;
+        translate: 0 40px;
+    }
+}
+
+@keyframes motion-settle {
+    from {
+        scale: 1.08;
+    }
+}
+
+@keyframes motion-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    // Portadas
+    .HomeHero h1,
+    .EsquinasHero__box {
+        animation: motion-rise 1.2s $ease-out 0.15s backwards;
+    }
+    .HomeHero__bg img,
+    .EsquinasHero__bg img {
+        animation: motion-settle 2.4s $ease-out backwards;
+    }
+
+    // Popups
+    .VideoPopup,
+    .PhotoPopup,
+    .EnTodosLados__videoPopup,
+    .SobreMi__videoPopup {
+        animation: motion-fade 0.35s ease-out;
+    }
+
+    // Hovers: "scale" se suma al transform del parallax, no lo pisa.
+    .EnTodosLados__item img,
+    .EnTodosLados__videos__item figure img,
+    .SobreMi__slider__item img,
+    .videoCover :is(img, video),
+    .EsquinasGaleria__photo img {
+        transition:
+            scale 0.9s $ease-out,
+            opacity 0.5s ease;
+    }
+    .EnTodosLados__videos__item figure:after,
+    .SobreMi__slider .SobreMi__slider__item:after,
+    .videoCover:after {
+        transition: all 0.6s ease;
+    }
+    .EnTodosLados__videos__play,
+    .SobreMi__slider .SobreMi__slider__item .SobreMi__slider__play,
+    .videoCover__play {
+        transition: scale 0.6s $ease-out;
+    }
+    .Slider__navigation,
+    .EnTodosLados__navigation,
+    .loQueCreo__navigation,
+    .SobreMi__slider__navigation {
+        &,
+        &--prev,
+        &--next {
+            transition:
+                scale 0.5s $ease-out,
+                color 0.4s ease,
+                background-color 0.4s ease,
+                border-color 0.4s ease;
+        }
+        &:active {
+            scale: 0.94;
+        }
+    }
+    .button,
+    .submit button {
+        transition:
+            scale 0.5s $ease-out,
+            color 0.4s ease,
+            background-color 0.4s ease;
+        &:active {
+            scale: 0.97;
+        }
+    }
+    .header__social a {
+        transition:
+            translate 0.5s $ease-out,
+            color 0.4s ease;
+    }
+    .main-menu__menu a {
+        transition: padding-left 0.5s $ease-out;
+    }
+
+    @media (hover: hover) {
+        .EnTodosLados__item:hover img,
+        .EnTodosLados__videos__item figure:hover img,
+        .SobreMi__slider__item:hover img,
+        .videoCover:hover :is(img, video),
+        .EsquinasGaleria__photo:hover img {
+            scale: 1.06;
+        }
+        .EnTodosLados__videos__item figure:hover .EnTodosLados__videos__play,
+        .SobreMi__slider__item:hover .SobreMi__slider__play,
+        .videoCover:hover .videoCover__play {
+            scale: 1.1;
+        }
+        .Slider__navigation,
+        .EnTodosLados__navigation,
+        .loQueCreo__navigation,
+        .SobreMi__slider__navigation {
+            &:hover:not(:active) {
+                scale: 1.1;
+            }
+        }
+        .button,
+        .submit button:not(:disabled) {
+            &:hover:not(:active) {
+                scale: 1.04;
+            }
+        }
+        .header__social a:hover {
+            translate: 0 -3px;
+        }
+        .main-menu__menu a:hover {
+            padding-left: 32px;
+        }
+    }
+}
