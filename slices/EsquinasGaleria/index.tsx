@@ -3,8 +3,9 @@ import type { Content } from "@prismicio/client";
 import type { SliceComponentProps } from "@prismicio/react";
 
 import { Container } from "@/components/Layout/Container";
-import { Slider } from "@/components/Slider";
 import { imageUrl } from "@/lib/imageUrl";
+
+import { Block } from "./Block";
 
 export type EsquinasGaleriaProps =
     SliceComponentProps<Content.EsquinasGaleriaSlice>;
@@ -27,19 +28,12 @@ const EsquinasGaleria = ({ slice }: EsquinasGaleriaProps) => {
                 {slice.primary.title && (
                     <h2 className="sectionTag">{slice.primary.title}</h2>
                 )}
-                <Slider
-                    breakpoints={{
-                        0: { slidesPerView: 1 },
-                        751: { slidesPerView: 2 },
-                    }}
-                    slides={photos.map((photo, index) => (
-                        <img
-                            key={index}
-                            src={imageUrl(photo.image, 1200)}
-                            alt={photo.image.alt || ""}
-                            loading="lazy"
-                        />
-                    ))}
+                <Block
+                    photos={photos.map(({ image }) => ({
+                        thumbnail: imageUrl(image, 1200),
+                        src: imageUrl(image, 2000),
+                        alt: image.alt || "",
+                    }))}
                 />
             </Container>
         </section>

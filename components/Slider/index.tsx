@@ -8,7 +8,7 @@ import type { SwiperOptions } from "swiper/types";
 import "swiper/css";
 import "swiper/css/pagination";
 
-function Arrow({
+export function Arrow({
     direction,
     onClick,
 }: {

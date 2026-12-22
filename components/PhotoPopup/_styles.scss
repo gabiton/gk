@@ -1,0 +1,86 @@
+@use "../../scss/block" as *;
+
+.PhotoPopup {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 72px 0;
+    border: 0;
+    overflow: hidden;
+    background: rgba($black, 0.9);
+
+    &::backdrop {
+        background: transparent;
+    }
+
+    .swiper {
+        width: 100%;
+        height: 100%;
+    }
+
+    .swiper-slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 100px;
+        @include responsive("menu-bp") {
+            padding: 0 16px;
+        }
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    &__close {
+        position: absolute;
+        z-index: 13;
+        top: 12px;
+        right: 24px;
+        width: 48px;
+        height: 48px;
+        color: $white;
+        background: transparent;
+        font-size: 36px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    &__count {
+        position: absolute;
+        bottom: 24px;
+        left: 0;
+        right: 0;
+        color: $white;
+        text-align: center;
+    }
+
+    // Las flechas del carrusel, adentro de la pantalla y también en mobile.
+    .Slider__navigation {
+        &--prev {
+            left: 24px;
+        }
+        &--next {
+            right: 24px;
+        }
+        @include responsive("menu-bp") {
+            display: flex;
+            top: auto;
+            bottom: 12px;
+            &--prev {
+                left: 16px;
+            }
+            &--next {
+                right: 16px;
+            }
+        }
+    }
+}

@@ -65,10 +65,18 @@ export const sampleSlices = [
         title: "Todo lo que duele",
         title_bold: "del gobierno de Milei",
         items: [
-            { number: "-274.000", label: "Empleos privados registrados" },
             { number: "32.000", label: "PyMEs cerradas" },
+            { number: "-274.000", label: "Empleos privados registrados" },
             { number: "-81,7%", label: "Inversión en Obra Pública" },
             { number: "6.000.000", label: "Nuevos deudores morosos" },
+            { number: "+1.800%", label: "Suba del transporte público" },
+            { number: "+1.100%", label: "Aumento de los servicios públicos" },
+            { number: "+600%", label: "Costo de la nafta" },
+            { number: "-14,5%", label: "Ventas en supermercados" },
+            { number: "-275.000", label: "Puestos de trabajo en la Industria" },
+            { number: "-130.000", label: "Empleos en la Construcción" },
+            { number: "-22,2%", label: "Presupuesto a Universidades" },
+            { number: "0 km", label: "de obras en rutas nacionales" },
         ],
     }),
     slice("esquinas_franja", {
@@ -76,7 +84,7 @@ export const sampleSlices = [
     }),
     slice("esquinas_video", {
         image: image("video"),
-        video_url: video,
+        video_url: { link_type: "Web", url: "https://youtu.be/HqYMkPY33FA" },
         title: "Todo lo que duele del gobierno de Milei",
     }),
     slice("esquinas_testimonios", {
@@ -99,8 +107,17 @@ export const sampleSlices = [
     ),
     slice("esquinas_galeria", {
         title: "Galería de fotos",
-        photos: [1, 2, 1, 2].map((photo) => ({
-            image: image(`galeria-${photo}`),
+        photos: [
+            "Gabriel Katopodis habla con un micrófono junto a vecinos frente al panel de mensajes",
+            "Un vecino habla con un micrófono delante de los mensajes del panel",
+            "Gabriel Katopodis señala un mensaje del panel junto a una vecina",
+            "Una vecina sostiene un cartel que dice “Frustración”",
+            "Gabriel Katopodis habla frente al panel con los mensajes de los vecinos",
+            "Dos vecinas escriben sus mensajes",
+            "Vecinos reunidos en una plaza escuchan a Gabriel Katopodis",
+            "Foto grupal de Gabriel Katopodis con vecinos",
+        ].map((alt, index) => ({
+            image: image(`galeria-${index + 1}`, alt),
         })),
     }),
     slice("esquinas_sumate", {

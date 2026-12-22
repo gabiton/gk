@@ -22,6 +22,7 @@
 @use "../components/Layout/Container/Sidebar/styles" as sidebar-styles;
 @use "../components/Slider/styles" as slider-styles;
 @use "../components/VideoPopup/styles" as video-popup-styles;
+@use "../components/PhotoPopup/styles" as photo-popup-styles;
 
 @use "../slices/HomeHero/styles" as HomeHero;
 @use "../slices/HomeForm/styles" as HomeForm;
