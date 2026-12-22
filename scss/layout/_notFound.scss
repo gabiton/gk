@@ -1,0 +1,41 @@
+@use "../block" as *;
+
+.notFound {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    // Deja lugar al header fijo.
+    padding: 108px 0 60px;
+    background: $blue2;
+    color: $white;
+    text-align: center;
+    &__code {
+        color: $green;
+        font-size: rv(130px, 260px);
+        font-weight: 100;
+        line-height: 1;
+        letter-spacing: -0.04em;
+    }
+    h1 {
+        font-size: rv(30px, 48px);
+        font-weight: 900;
+        line-height: 1.1;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+    }
+    h1 + p {
+        font-family: $secondary-font;
+        font-size: rv(18px, 22px);
+        text-wrap: balance;
+        margin-bottom: 32px;
+    }
+    .button {
+        display: inline-block;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .notFound .container {
+        animation: motion-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+}
