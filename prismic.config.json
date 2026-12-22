@@ -8,6 +8,10 @@
     {
       "type": "post",
       "path": "/lo-que-creo/:uid"
+    },
+    {
+      "type": "esquinas",
+      "path": "/esquinas"
     }
   ]
 }

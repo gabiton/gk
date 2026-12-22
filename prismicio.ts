@@ -21,7 +21,7 @@ export const createClient = (config: ClientConfig = {}) => {
 	const client = baseCreateClient(repositoryName, {
 		routes: prismicConfig.routes,
 		fetchOptions:
-			process.env.NODE_ENV === 'production'
+			process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview'
 				? { next: { tags: ['prismic'] }, cache: 'force-cache' }
 				: { next: { revalidate: 5 } },
 		...config,
