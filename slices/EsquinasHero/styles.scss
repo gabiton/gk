@@ -4,7 +4,7 @@
     min-height: 100dvh;
     position: relative;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     // Deja lugar al header fijo.
     padding: 108px 0 40px;
     border-bottom: 4px solid $green;
@@ -23,11 +23,9 @@
         color: $white;
         width: 100%;
         max-width: 596px;
-        min-height: 610px;
         padding: rv(30px, 50px) rv(24px, 44px);
         @include responsive("menu-bp") {
             max-width: none;
-            min-height: 0;
         }
         h1 {
             font-size: rv(32px, 48px);
