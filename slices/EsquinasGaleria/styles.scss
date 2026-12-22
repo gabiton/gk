@@ -7,19 +7,58 @@
         padding-left: 60px;
         padding-right: 60px;
     }
+    // En mobile, dos columnas: la primera foto ocupa el ancho completo, y la
+    // última también cuando quedaría sola.
+    &__mosaic {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        @include responsiveMin("menu-bp") {
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+    }
     &__photo {
+        position: relative;
         display: block;
         width: 100%;
         padding: 0;
+        aspect-ratio: 3 / 2;
         border-radius: 10px;
         background: transparent;
         overflow: hidden;
         cursor: zoom-in;
+        @include responsive("menu-bp") {
+            &:first-child,
+            &:last-child:nth-child(even) {
+                grid-column: span 2;
+            }
+        }
+        @include responsiveMin("menu-bp") {
+            &--big {
+                grid-column: span 6;
+                grid-row: span 2;
+                aspect-ratio: auto;
+            }
+            &--quarter {
+                grid-column: span 3;
+            }
+            &--third {
+                grid-column: span 4;
+            }
+            &--half {
+                grid-column: span 6;
+            }
+            &--full {
+                grid-column: span 12;
+            }
+        }
     }
     &__photo img {
-        display: block;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        aspect-ratio: 588/408;
+        height: 100%;
         object-fit: cover;
         border-radius: 10px;
     }

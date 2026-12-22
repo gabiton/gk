@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { PhotoPopup, type Photo } from "@/components/PhotoPopup";
-import { Slider } from "@/components/Slider";
+
+import { mosaic } from "./mosaic";
 
 export function Block({
     photos,
@@ -14,6 +15,8 @@ export function Block({
     const close = useCallback(() => setOpenIndex(null), []);
     const openerRef = useRef<HTMLButtonElement | null>(null);
 
+    const tiles = mosaic(photos.length);
+
     // Al cerrar, el foco vuelve a la foto que se había abierto.
     useEffect(() => {
         if (openIndex === null) return;
@@ -23,15 +26,11 @@ export function Block({
 
     return (
         <>
-            <Slider
-                breakpoints={{
-                    0: { slidesPerView: 1 },
-                    751: { slidesPerView: 2 },
-                }}
-                slides={photos.map((photo, index) => (
+            <div className="EsquinasGaleria__mosaic">
+                {photos.map((photo, index) => (
                     <button
                         key={index}
-                        className="EsquinasGaleria__photo"
+                        className={`EsquinasGaleria__photo EsquinasGaleria__photo--${tiles[index]}`}
                         type="button"
                         aria-label={`Ampliar foto ${index + 1}${
                             photo.alt ? `: ${photo.alt}` : ""
@@ -44,7 +43,7 @@ export function Block({
                         <img src={photo.thumbnail} alt="" loading="lazy" />
                     </button>
                 ))}
-            />
+            </div>
             {openIndex !== null && (
                 <PhotoPopup
                     photos={photos}
