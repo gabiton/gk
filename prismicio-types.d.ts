@@ -1114,7 +1114,7 @@ export type EsquinasTestimoniosSlice = prismic.SharedSlice<"esquinas_testimonios
  */
 export interface EsquinasVideoSliceDefaultPrimary {
 	/**
-	 * Imagen de portada field in *EsquinasVideo → Default → Primary*
+	 * Imagen de portada (respaldo del video corto) field in *EsquinasVideo → Default → Primary*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -1124,7 +1124,17 @@ export interface EsquinasVideoSliceDefaultPrimary {
 	image: prismic.ImageField<never>;
 	
 	/**
-	 * URL de YouTube field in *EsquinasVideo → Default → Primary*
+	 * Video corto (MP4 sin audio, 10-15 s, menos de 8 MB) field in *EsquinasVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_video.default.primary.short_video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	short_video: prismic.LinkToMediaField<prismic.FieldState, never>;
+	
+	/**
+	 * URL de YouTube (video completo) field in *EsquinasVideo → Default → Primary*
 	 *
 	 * - **Field Type**: Link
 	 * - **Placeholder**: *None*

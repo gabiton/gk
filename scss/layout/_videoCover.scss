@@ -6,7 +6,8 @@
     position: relative;
     border-radius: 12px;
     overflow: hidden;
-    img {
+    img,
+    video {
         display: block;
         width: 100%;
         object-fit: cover;

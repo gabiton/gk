@@ -12,13 +12,21 @@
       "primary": {
         "image": {
           "config": {
-            "label": "Imagen de portada"
+            "label": "Imagen de portada (respaldo del video corto)"
           },
           "type": "Image"
         },
+        "short_video": {
+          "config": {
+            "label": "Video corto (MP4 sin audio, 10-15 s, menos de 8 MB)",
+            "select": "media",
+            "allowText": false
+          },
+          "type": "Link"
+        },
         "video_url": {
           "config": {
-            "label": "URL de YouTube",
+            "label": "URL de YouTube (video completo)",
             "select": "web"
           },
           "type": "Link"

@@ -4,12 +4,16 @@ import { useCallback, useState } from "react";
 
 import { VideoPopup } from "@/components/VideoPopup";
 
+import { Clip } from "./Clip";
+
 export function Block({
     image,
+    clip,
     videoUrl,
     title,
 }: {
     image: string;
+    clip: string;
     videoUrl: string;
     title: string;
 }) {
@@ -19,7 +23,11 @@ export function Block({
     return (
         <>
             <figure className="videoCover">
-                <img src={image} alt="" loading="lazy" />
+                {clip ? (
+                    <Clip src={clip} poster={image} paused={open} />
+                ) : (
+                    <img src={image} alt="" loading="lazy" />
+                )}
                 {videoUrl && (
                     <button
                         className="videoCover__play"

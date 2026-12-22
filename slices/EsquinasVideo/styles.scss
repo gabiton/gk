@@ -7,7 +7,8 @@
         padding-right: 60px;
     }
     .videoCover {
-        img {
+        img,
+        video {
             aspect-ratio: 16 / 9;
         }
         &__play {

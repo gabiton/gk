@@ -12,11 +12,13 @@ export type EsquinasVideoProps =
     SliceComponentProps<Content.EsquinasVideoSlice>;
 
 const EsquinasVideo = ({ slice }: EsquinasVideoProps) => {
-    const { image, video_url, title } = slice.primary;
+    const { image, short_video, video_url, title } = slice.primary;
     const url = isFilled.link(video_url) ? (video_url.url ?? "") : "";
     const cover = imageUrl(image, 1600);
 
-    if (!cover) return null;
+    const clip = isFilled.linkToMedia(short_video) ? short_video.url : "";
+
+    if (!cover && !clip) return null;
 
     return (
         <section
@@ -27,6 +29,7 @@ const EsquinasVideo = ({ slice }: EsquinasVideoProps) => {
             <Container>
                 <Block
                     image={cover}
+                    clip={clip}
                     videoUrl={getYouTubeVideo(url) ? url : ""}
                     title={title || "Video"}
                 />
