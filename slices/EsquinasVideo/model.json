@@ -36,6 +36,42 @@
             "label": "Título del video (accesibilidad)"
           },
           "type": "Text"
+        },
+        "more_videos": {
+          "config": {
+            "label": "Más videos (arma el carrusel)",
+            "repeat": true,
+            "fields": {
+              "image": {
+                "config": {
+                  "label": "Imagen de portada (respaldo del video corto)"
+                },
+                "type": "Image"
+              },
+              "short_video": {
+                "config": {
+                  "label": "Video corto (MP4 sin audio, 10-15 s, menos de 8 MB)",
+                  "select": "media",
+                  "allowText": false
+                },
+                "type": "Link"
+              },
+              "video_url": {
+                "config": {
+                  "label": "URL de YouTube (video completo)",
+                  "select": "web"
+                },
+                "type": "Link"
+              },
+              "title": {
+                "config": {
+                  "label": "Título del video (accesibilidad)"
+                },
+                "type": "Text"
+              }
+            }
+          },
+          "type": "Group"
         }
       },
       "version": ""

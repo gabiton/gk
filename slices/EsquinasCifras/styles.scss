@@ -39,20 +39,7 @@ $coral: #f36767;
             transition-duration: 1s;
         }
     }
-    // Acá los puntos se ven también en escritorio.
-    .Slider {
-        padding-bottom: 50px;
-        .swiper {
-            padding-bottom: 50px;
-            margin-bottom: -50px;
-        }
-        &__navigation {
-            margin-top: -50px;
-        }
-    }
     .Slider .swiper-pagination-bullets.swiper-pagination-horizontal {
-        display: block;
-        text-align: center;
         .swiper-pagination-bullet {
             border-color: $coral;
             background: transparent;

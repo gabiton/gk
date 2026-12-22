@@ -6,19 +6,35 @@ import { Container } from "@/components/Layout/Container";
 import { imageUrl } from "@/lib/imageUrl";
 import { getYouTubeVideo } from "@/lib/youtube";
 
-import { Block } from "./Block";
+import { Block, type VideoItem } from "./Block";
 
 export type EsquinasVideoProps =
     SliceComponentProps<Content.EsquinasVideoSlice>;
 
-const EsquinasVideo = ({ slice }: EsquinasVideoProps) => {
-    const { image, short_video, video_url, title } = slice.primary;
+type VideoFields = Pick<
+    Content.EsquinasVideoSlice["primary"],
+    "image" | "short_video" | "video_url" | "title"
+>;
+
+const toItem = (fields: VideoFields): VideoItem => {
+    const { image, short_video, video_url, title } = fields;
     const url = isFilled.link(video_url) ? (video_url.url ?? "") : "";
-    const cover = imageUrl(image, 1600);
 
-    const clip = isFilled.linkToMedia(short_video) ? short_video.url : "";
+    return {
+        image: imageUrl(image, 1600),
+        clip: isFilled.linkToMedia(short_video) ? short_video.url : "",
+        videoUrl: getYouTubeVideo(url) ? url : "",
+        title: title || "Video",
+    };
+};
 
-    if (!cover && !clip) return null;
+// El primer video va en los campos sueltos; los demás, en "Más videos".
+const EsquinasVideo = ({ slice }: EsquinasVideoProps) => {
+    const items = [slice.primary, ...(slice.primary.more_videos ?? [])]
+        .map(toItem)
+        .filter((item) => item.image || item.clip);
+
+    if (items.length === 0) return null;
 
     return (
         <section
@@ -27,12 +43,7 @@ const EsquinasVideo = ({ slice }: EsquinasVideoProps) => {
             data-slice-variation={slice.variation}
         >
             <Container>
-                <Block
-                    image={cover}
-                    clip={clip}
-                    videoUrl={getYouTubeVideo(url) ? url : ""}
-                    title={title || "Video"}
-                />
+                <Block items={items} />
             </Container>
         </section>
     );

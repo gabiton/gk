@@ -1110,6 +1110,51 @@ type EsquinasTestimoniosSliceVariation = EsquinasTestimoniosSliceDefault
 export type EsquinasTestimoniosSlice = prismic.SharedSlice<"esquinas_testimonios", EsquinasTestimoniosSliceVariation>;
 
 /**
+ * Item in *EsquinasVideo → Default → Primary → Más videos (arma el carrusel)*
+ */
+export interface EsquinasVideoSliceDefaultPrimaryMoreVideosItem {
+	/**
+	 * Imagen de portada (respaldo del video corto) field in *EsquinasVideo → Default → Primary → Más videos (arma el carrusel)*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_video.default.primary.more_videos[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Video corto (MP4 sin audio, 10-15 s, menos de 8 MB) field in *EsquinasVideo → Default → Primary → Más videos (arma el carrusel)*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_video.default.primary.more_videos[].short_video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	short_video: prismic.LinkToMediaField<prismic.FieldState, never>;
+	
+	/**
+	 * URL de YouTube (video completo) field in *EsquinasVideo → Default → Primary → Más videos (arma el carrusel)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_video.default.primary.more_videos[].video_url
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	video_url: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Título del video (accesibilidad) field in *EsquinasVideo → Default → Primary → Más videos (arma el carrusel)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_video.default.primary.more_videos[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+}
+
+/**
  * Primary content in *EsquinasVideo → Default → Primary*
  */
 export interface EsquinasVideoSliceDefaultPrimary {
@@ -1152,6 +1197,16 @@ export interface EsquinasVideoSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
+	
+	/**
+	 * Más videos (arma el carrusel) field in *EsquinasVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_video.default.primary.more_videos[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	more_videos: prismic.GroupField<Simplify<EsquinasVideoSliceDefaultPrimaryMoreVideosItem>>;
 }
 
 /**
@@ -1534,6 +1589,7 @@ declare module "@prismicio/client" {
 			EsquinasTestimoniosSliceVariation,
 			EsquinasTestimoniosSliceDefault,
 			EsquinasVideoSlice,
+			EsquinasVideoSliceDefaultPrimaryMoreVideosItem,
 			EsquinasVideoSliceDefaultPrimary,
 			EsquinasVideoSliceVariation,
 			EsquinasVideoSliceDefault,

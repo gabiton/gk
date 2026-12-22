@@ -82,6 +82,22 @@
         }
     }
 
+    // Puntos centrados y visibles también en escritorio.
+    &--dots {
+        padding-bottom: 50px;
+        .swiper {
+            padding-bottom: 50px;
+            margin-bottom: -50px;
+        }
+        .Slider__navigation {
+            margin-top: -50px;
+        }
+        .swiper-pagination-bullets.swiper-pagination-horizontal {
+            display: block;
+            text-align: center;
+        }
+    }
+
     // Sin nada más para mostrar, no hacen falta las flechas.
     &:has(.swiper-pagination-lock) &__navigation {
         display: none;

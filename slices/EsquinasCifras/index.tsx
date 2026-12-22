@@ -32,6 +32,7 @@ const EsquinasCifras = ({ slice }: EsquinasCifrasProps) => {
                 )}
                 {pages.length > 0 && (
                     <Slider
+                        className="Slider--dots"
                         autoplayDelay={3000}
                         breakpoints={{ 0: { slidesPerView: 1 } }}
                         slides={pages.map((page, index) => (
