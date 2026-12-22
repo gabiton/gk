@@ -1,0 +1,37 @@
+{
+  "id": "esquinas_galeria",
+  "name": "EsquinasGaleria",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Galería de fotos",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título"
+          },
+          "type": "Text"
+        },
+        "photos": {
+          "config": {
+            "fields": {
+              "image": {
+                "config": {
+                  "label": "Foto"
+                },
+                "type": "Image"
+              }
+            },
+            "label": "Fotos"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

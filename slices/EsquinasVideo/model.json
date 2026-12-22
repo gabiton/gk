@@ -1,0 +1,36 @@
+{
+  "id": "esquinas_video",
+  "name": "EsquinasVideo",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Video principal",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "image": {
+          "config": {
+            "label": "Imagen de portada"
+          },
+          "type": "Image"
+        },
+        "video_url": {
+          "config": {
+            "label": "URL de YouTube",
+            "select": "web"
+          },
+          "type": "Link"
+        },
+        "title": {
+          "config": {
+            "label": "Título del video (accesibilidad)"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

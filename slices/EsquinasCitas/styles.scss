@@ -1,0 +1,50 @@
+@use "../../scss/block" as *;
+
+.EsquinasCitas {
+    padding-bottom: rv(60px, 88px);
+    @include responsiveMin("menu-bp") {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+    &__hr {
+        border-top: 2px solid $lblue;
+        border-bottom: 2px solid $green;
+        height: 6px;
+        margin-bottom: 30px;
+    }
+    // Lugar para la sombra de las tarjetas dentro del recorte de Swiper.
+    @include responsiveMin("menu-bp") {
+        .swiper {
+            padding-bottom: 6px;
+        }
+    }
+    &__item {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: $white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 3px 3px rgba($black, 0.25);
+        blockquote {
+            font-family: $secondary-font;
+            font-size: 18px;
+            line-height: 1.4;
+            padding-bottom: 20px;
+        }
+        figcaption {
+            border-top: 1px solid $llgrey;
+            padding-top: 10px;
+            strong {
+                display: block;
+                font-size: 14px;
+            }
+            span {
+                display: block;
+                font-size: 13px;
+                color: $dgrey;
+            }
+        }
+    }
+}

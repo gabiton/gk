@@ -1,0 +1,57 @@
+{
+  "id": "esquinas_testimonios",
+  "name": "EsquinasTestimonios",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Carrusel de testimonios en video",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título"
+          },
+          "type": "Text"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "image": {
+                "config": {
+                  "label": "Foto (vertical)"
+                },
+                "type": "Image"
+              },
+              "video_url": {
+                "config": {
+                  "label": "URL de YouTube",
+                  "select": "web"
+                },
+                "type": "Link"
+              },
+              "place": {
+                "config": {
+                  "label": "Lugar"
+                },
+                "type": "Text"
+              },
+              "date": {
+                "config": {
+                  "label": "Fecha",
+                  "placeholder": "21.11.2026"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Testimonios"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
 type FormConfig = {
     recepcion_habilitada: boolean;
@@ -69,7 +69,17 @@ function getLocationValue(raw: unknown) {
     return toLocationOption(raw)?.value ?? "";
 }
 
-export function Form() {
+type FormProps = {
+    /** Suma el campo de mensaje, con este texto de ayuda. */
+    messagePlaceholder?: string;
+    submitLabel?: string;
+};
+
+export function Form({
+    messagePlaceholder,
+    submitLabel = "Quiero ser parte",
+}: FormProps = {}) {
+    const partidosListId = useId();
     const [config, setConfig] = useState<FormConfig | null>(null);
     const [configError, setConfigError] = useState(false);
     const [sending, setSending] = useState(false);
@@ -134,6 +144,7 @@ export function Form() {
         const apellido = String(formData.get("apellido") ?? "").trim();
         const email = String(formData.get("email") ?? "").trim();
         const telefono = String(formData.get("telefono") ?? "").trim();
+        const mensaje = String(formData.get("mensaje") ?? "").trim();
         const consentimiento = formData.get("consentimiento") === "on";
 
         setFeedback("");
@@ -186,6 +197,7 @@ export function Form() {
                 ? selectedProvince
                 : "",
             partido: partidoEnabled ? (matchingPartido?.value ?? "") : "",
+            ...(mensaje ? { mensaje } : {}),
             consentimiento,
         };
         const serializedPayload = JSON.stringify(payload);
@@ -273,6 +285,18 @@ export function Form() {
 
     return (
         <form onSubmit={handleSubmit}>
+            {messagePlaceholder && (
+                <div className="field field--message">
+                    <textarea
+                        name="mensaje"
+                        placeholder={messagePlaceholder}
+                        aria-label="Mensaje"
+                        maxLength={2000}
+                        required
+                        disabled={sending}
+                    />
+                </div>
+            )}
             <div className="field">
                 <input
                     name="nombre"
@@ -352,7 +376,7 @@ export function Form() {
                     <input
                         name="partido_busqueda"
                         type="text"
-                        list="home-form-partidos"
+                        list={partidosListId}
                         placeholder="Municipio"
                         autoComplete="off"
                         value={partidoSearch}
@@ -361,7 +385,7 @@ export function Form() {
                             setPartidoSearch(event.target.value);
                         }}
                     />
-                    <datalist id="home-form-partidos">
+                    <datalist id={partidosListId}>
                         {partidoOptions.map((option) => (
                             <option key={option.value} value={option.label} />
                         ))}
@@ -420,7 +444,7 @@ export function Form() {
             )}
             <div className="submit">
                 <button type="submit" disabled={sending}>
-                    {sending ? "Enviando..." : "Quiero ser parte"}
+                    {sending ? "Enviando..." : submitLabel}
                 </button>
             </div>
         </form>

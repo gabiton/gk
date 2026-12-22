@@ -1,0 +1,51 @@
+{
+  "id": "esquinas_cifras",
+  "name": "EsquinasCifras",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Cifras destacadas, de a cuatro",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título"
+          },
+          "type": "Text"
+        },
+        "title_bold": {
+          "config": {
+            "label": "Título en negrita (segunda línea)"
+          },
+          "type": "Text"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "number": {
+                "config": {
+                  "label": "Número",
+                  "placeholder": "32.000"
+                },
+                "type": "Text"
+              },
+              "label": {
+                "config": {
+                  "label": "Descripción",
+                  "placeholder": "PyMEs cerradas"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Cifras"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

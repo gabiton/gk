@@ -46,6 +46,66 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
+type EsquinasDocumentDataSlicesSlice = EsquinasHeroSlice | EsquinasFormSlice | EsquinasCifrasSlice | EsquinasFranjaSlice | EsquinasVideoSlice | EsquinasTestimoniosSlice | EsquinasCitasSlice | EsquinasGaleriaSlice | EsquinasSumateSlice
+
+/**
+ * Content for Esquinas documents
+ */
+interface EsquinasDocumentData {
+	/**
+	 * Slice Zone field in *Esquinas*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<EsquinasDocumentDataSlicesSlice>;/**
+	 * Meta Title field in *Esquinas*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: esquinas.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Esquinas*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: esquinas.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Esquinas*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Esquinas document from Prismic
+ *
+ * - **API ID**: `esquinas`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type EsquinasDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<EsquinasDocumentData>, "esquinas", Lang>;
+
 type HomepageDocumentDataSlicesSlice = HomeHeroSlice | HomeFormSlice | EnTodosLadosSlice | LoQueCreoSlice | SobreMiSlice
 
 /**
@@ -306,7 +366,7 @@ interface SettingsDocumentData {
  */
 export type SettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SettingsDocumentData>, "settings", Lang>;
 
-export type AllDocumentTypes = HomepageDocument | PostDocument | SettingsDocument;
+export type AllDocumentTypes = EsquinasDocument | HomepageDocument | PostDocument | SettingsDocument;
 
 /**
  * Item in *EnTodosLados → Default → Primary → Fotos*
@@ -480,6 +540,632 @@ type EnTodosLadosSliceVariation = EnTodosLadosSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type EnTodosLadosSlice = prismic.SharedSlice<"en_todos_lados", EnTodosLadosSliceVariation>;
+
+/**
+ * Item in *EsquinasCifras → Default → Primary → Cifras*
+ */
+export interface EsquinasCifrasSliceDefaultPrimaryItemsItem {
+	/**
+	 * Número field in *EsquinasCifras → Default → Primary → Cifras*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: 32.000
+	 * - **API ID Path**: esquinas_cifras.default.primary.items[].number
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	number: prismic.KeyTextField;
+	
+	/**
+	 * Descripción field in *EsquinasCifras → Default → Primary → Cifras*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: PyMEs cerradas
+	 * - **API ID Path**: esquinas_cifras.default.primary.items[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *EsquinasCifras → Default → Primary*
+ */
+export interface EsquinasCifrasSliceDefaultPrimary {
+	/**
+	 * Título field in *EsquinasCifras → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_cifras.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Título en negrita (segunda línea) field in *EsquinasCifras → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_cifras.default.primary.title_bold
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title_bold: prismic.KeyTextField;
+	
+	/**
+	 * Cifras field in *EsquinasCifras → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_cifras.default.primary.items[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	items: prismic.GroupField<Simplify<EsquinasCifrasSliceDefaultPrimaryItemsItem>>;
+}
+
+/**
+ * Default variation for EsquinasCifras Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Cifras destacadas, de a cuatro
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasCifrasSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EsquinasCifrasSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EsquinasCifras*
+ */
+type EsquinasCifrasSliceVariation = EsquinasCifrasSliceDefault
+
+/**
+ * EsquinasCifras Shared Slice
+ *
+ * - **API ID**: `esquinas_cifras`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasCifrasSlice = prismic.SharedSlice<"esquinas_cifras", EsquinasCifrasSliceVariation>;
+
+/**
+ * Item in *EsquinasCitas → Default → Primary → Testimonios*
+ */
+export interface EsquinasCitasSliceDefaultPrimaryItemsItem {
+	/**
+	 * Testimonio field in *EsquinasCitas → Default → Primary → Testimonios*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_citas.default.primary.items[].quote
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	quote: prismic.KeyTextField;
+	
+	/**
+	 * Nombre field in *EsquinasCitas → Default → Primary → Testimonios*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_citas.default.primary.items[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Lugar field in *EsquinasCitas → Default → Primary → Testimonios*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_citas.default.primary.items[].place
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	place: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *EsquinasCitas → Default → Primary*
+ */
+export interface EsquinasCitasSliceDefaultPrimary {
+	/**
+	 * Testimonios field in *EsquinasCitas → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_citas.default.primary.items[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	items: prismic.GroupField<Simplify<EsquinasCitasSliceDefaultPrimaryItemsItem>>;
+}
+
+/**
+ * Default variation for EsquinasCitas Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Carrusel de testimonios escritos
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasCitasSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EsquinasCitasSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EsquinasCitas*
+ */
+type EsquinasCitasSliceVariation = EsquinasCitasSliceDefault
+
+/**
+ * EsquinasCitas Shared Slice
+ *
+ * - **API ID**: `esquinas_citas`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasCitasSlice = prismic.SharedSlice<"esquinas_citas", EsquinasCitasSliceVariation>;
+
+/**
+ * Primary content in *EsquinasForm → Default → Primary*
+ */
+export interface EsquinasFormSliceDefaultPrimary {
+	/**
+	 * Título field in *EsquinasForm → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_form.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Texto field in *EsquinasForm → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_form.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Texto de ayuda del mensaje field in *EsquinasForm → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Compartí tu mensaje...
+	 * - **API ID Path**: esquinas_form.default.primary.message_placeholder
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	message_placeholder: prismic.KeyTextField;
+	
+	/**
+	 * Texto del botón field in *EsquinasForm → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Enviar
+	 * - **API ID Path**: esquinas_form.default.primary.button_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	button_label: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for EsquinasForm Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Formulario con mensaje
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasFormSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EsquinasFormSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EsquinasForm*
+ */
+type EsquinasFormSliceVariation = EsquinasFormSliceDefault
+
+/**
+ * EsquinasForm Shared Slice
+ *
+ * - **API ID**: `esquinas_form`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasFormSlice = prismic.SharedSlice<"esquinas_form", EsquinasFormSliceVariation>;
+
+/**
+ * Primary content in *EsquinasFranja → Verde → Primary*
+ */
+export interface EsquinasFranjaSliceDefaultPrimary {
+	/**
+	 * Frase field in *EsquinasFranja → Verde → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_franja.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+}
+
+/**
+ * Verde variation for EsquinasFranja Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Franja verde con una frase
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasFranjaSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EsquinasFranjaSliceDefaultPrimary>, never>;
+
+/**
+ * Primary content in *EsquinasFranja → Azul → Primary*
+ */
+export interface EsquinasFranjaSliceAzulPrimary {
+	/**
+	 * Título field in *EsquinasFranja → Azul → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_franja.azul.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Subtítulo field in *EsquinasFranja → Azul → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_franja.azul.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+}
+
+/**
+ * Azul variation for EsquinasFranja Slice
+ *
+ * - **API ID**: `azul`
+ * - **Description**: Franja azul con título y subtítulo
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasFranjaSliceAzul = prismic.SharedSliceVariation<"azul", Simplify<EsquinasFranjaSliceAzulPrimary>, never>;
+
+/**
+ * Slice variation for *EsquinasFranja*
+ */
+type EsquinasFranjaSliceVariation = EsquinasFranjaSliceDefault | EsquinasFranjaSliceAzul
+
+/**
+ * EsquinasFranja Shared Slice
+ *
+ * - **API ID**: `esquinas_franja`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasFranjaSlice = prismic.SharedSlice<"esquinas_franja", EsquinasFranjaSliceVariation>;
+
+/**
+ * Item in *EsquinasGaleria → Default → Primary → Fotos*
+ */
+export interface EsquinasGaleriaSliceDefaultPrimaryPhotosItem {
+	/**
+	 * Foto field in *EsquinasGaleria → Default → Primary → Fotos*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_galeria.default.primary.photos[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+}
+
+/**
+ * Primary content in *EsquinasGaleria → Default → Primary*
+ */
+export interface EsquinasGaleriaSliceDefaultPrimary {
+	/**
+	 * Título field in *EsquinasGaleria → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_galeria.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Fotos field in *EsquinasGaleria → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_galeria.default.primary.photos[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	photos: prismic.GroupField<Simplify<EsquinasGaleriaSliceDefaultPrimaryPhotosItem>>;
+}
+
+/**
+ * Default variation for EsquinasGaleria Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Galería de fotos
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasGaleriaSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EsquinasGaleriaSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EsquinasGaleria*
+ */
+type EsquinasGaleriaSliceVariation = EsquinasGaleriaSliceDefault
+
+/**
+ * EsquinasGaleria Shared Slice
+ *
+ * - **API ID**: `esquinas_galeria`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasGaleriaSlice = prismic.SharedSlice<"esquinas_galeria", EsquinasGaleriaSliceVariation>;
+
+/**
+ * Primary content in *EsquinasHero → Default → Primary*
+ */
+export interface EsquinasHeroSliceDefaultPrimary {
+	/**
+	 * Título field in *EsquinasHero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_hero.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Texto field in *EsquinasHero → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_hero.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Imagen de escritorio field in *EsquinasHero → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_hero.default.primary.desktop_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	desktop_image: prismic.ImageField<never>;
+	
+	/**
+	 * Imagen para móvil field in *EsquinasHero → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_hero.default.primary.mobile_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	mobile_image: prismic.ImageField<never>;
+}
+
+/**
+ * Default variation for EsquinasHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Portada con foto y recuadro de texto
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasHeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EsquinasHeroSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EsquinasHero*
+ */
+type EsquinasHeroSliceVariation = EsquinasHeroSliceDefault
+
+/**
+ * EsquinasHero Shared Slice
+ *
+ * - **API ID**: `esquinas_hero`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasHeroSlice = prismic.SharedSlice<"esquinas_hero", EsquinasHeroSliceVariation>;
+
+/**
+ * Primary content in *EsquinasSumate → Default → Primary*
+ */
+export interface EsquinasSumateSliceDefaultPrimary {
+	/**
+	 * Título field in *EsquinasSumate → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_sumate.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Texto del botón field in *EsquinasSumate → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Quiero ser parte
+	 * - **API ID Path**: esquinas_sumate.default.primary.button_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	button_label: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for EsquinasSumate Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Formulario Sumate
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasSumateSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EsquinasSumateSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EsquinasSumate*
+ */
+type EsquinasSumateSliceVariation = EsquinasSumateSliceDefault
+
+/**
+ * EsquinasSumate Shared Slice
+ *
+ * - **API ID**: `esquinas_sumate`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasSumateSlice = prismic.SharedSlice<"esquinas_sumate", EsquinasSumateSliceVariation>;
+
+/**
+ * Item in *EsquinasTestimonios → Default → Primary → Testimonios*
+ */
+export interface EsquinasTestimoniosSliceDefaultPrimaryItemsItem {
+	/**
+	 * Foto (vertical) field in *EsquinasTestimonios → Default → Primary → Testimonios*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_testimonios.default.primary.items[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * URL de YouTube field in *EsquinasTestimonios → Default → Primary → Testimonios*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_testimonios.default.primary.items[].video_url
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	video_url: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Lugar field in *EsquinasTestimonios → Default → Primary → Testimonios*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_testimonios.default.primary.items[].place
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	place: prismic.KeyTextField;
+	
+	/**
+	 * Fecha field in *EsquinasTestimonios → Default → Primary → Testimonios*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: 21.11.2026
+	 * - **API ID Path**: esquinas_testimonios.default.primary.items[].date
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	date: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *EsquinasTestimonios → Default → Primary*
+ */
+export interface EsquinasTestimoniosSliceDefaultPrimary {
+	/**
+	 * Título field in *EsquinasTestimonios → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_testimonios.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Testimonios field in *EsquinasTestimonios → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_testimonios.default.primary.items[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	items: prismic.GroupField<Simplify<EsquinasTestimoniosSliceDefaultPrimaryItemsItem>>;
+}
+
+/**
+ * Default variation for EsquinasTestimonios Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Carrusel de testimonios en video
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasTestimoniosSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EsquinasTestimoniosSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EsquinasTestimonios*
+ */
+type EsquinasTestimoniosSliceVariation = EsquinasTestimoniosSliceDefault
+
+/**
+ * EsquinasTestimonios Shared Slice
+ *
+ * - **API ID**: `esquinas_testimonios`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasTestimoniosSlice = prismic.SharedSlice<"esquinas_testimonios", EsquinasTestimoniosSliceVariation>;
+
+/**
+ * Primary content in *EsquinasVideo → Default → Primary*
+ */
+export interface EsquinasVideoSliceDefaultPrimary {
+	/**
+	 * Imagen de portada field in *EsquinasVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_video.default.primary.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * URL de YouTube field in *EsquinasVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_video.default.primary.video_url
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	video_url: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Título del video (accesibilidad) field in *EsquinasVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_video.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for EsquinasVideo Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Video principal
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasVideoSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EsquinasVideoSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EsquinasVideo*
+ */
+type EsquinasVideoSliceVariation = EsquinasVideoSliceDefault
+
+/**
+ * EsquinasVideo Shared Slice
+ *
+ * - **API ID**: `esquinas_video`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EsquinasVideoSlice = prismic.SharedSlice<"esquinas_video", EsquinasVideoSliceVariation>;
 
 /**
  * Primary content in *HomeForm → Default → Primary*
@@ -778,6 +1464,9 @@ declare module "@prismicio/client" {
 	
 	namespace Content {
 		export type {
+			EsquinasDocument,
+			EsquinasDocumentData,
+			EsquinasDocumentDataSlicesSlice,
 			HomepageDocument,
 			HomepageDocumentData,
 			HomepageDocumentDataSlicesSlice,
@@ -796,6 +1485,48 @@ declare module "@prismicio/client" {
 			EnTodosLadosSliceDefaultPrimary,
 			EnTodosLadosSliceVariation,
 			EnTodosLadosSliceDefault,
+			EsquinasCifrasSlice,
+			EsquinasCifrasSliceDefaultPrimaryItemsItem,
+			EsquinasCifrasSliceDefaultPrimary,
+			EsquinasCifrasSliceVariation,
+			EsquinasCifrasSliceDefault,
+			EsquinasCitasSlice,
+			EsquinasCitasSliceDefaultPrimaryItemsItem,
+			EsquinasCitasSliceDefaultPrimary,
+			EsquinasCitasSliceVariation,
+			EsquinasCitasSliceDefault,
+			EsquinasFormSlice,
+			EsquinasFormSliceDefaultPrimary,
+			EsquinasFormSliceVariation,
+			EsquinasFormSliceDefault,
+			EsquinasFranjaSlice,
+			EsquinasFranjaSliceDefaultPrimary,
+			EsquinasFranjaSliceAzulPrimary,
+			EsquinasFranjaSliceVariation,
+			EsquinasFranjaSliceDefault,
+			EsquinasFranjaSliceAzul,
+			EsquinasGaleriaSlice,
+			EsquinasGaleriaSliceDefaultPrimaryPhotosItem,
+			EsquinasGaleriaSliceDefaultPrimary,
+			EsquinasGaleriaSliceVariation,
+			EsquinasGaleriaSliceDefault,
+			EsquinasHeroSlice,
+			EsquinasHeroSliceDefaultPrimary,
+			EsquinasHeroSliceVariation,
+			EsquinasHeroSliceDefault,
+			EsquinasSumateSlice,
+			EsquinasSumateSliceDefaultPrimary,
+			EsquinasSumateSliceVariation,
+			EsquinasSumateSliceDefault,
+			EsquinasTestimoniosSlice,
+			EsquinasTestimoniosSliceDefaultPrimaryItemsItem,
+			EsquinasTestimoniosSliceDefaultPrimary,
+			EsquinasTestimoniosSliceVariation,
+			EsquinasTestimoniosSliceDefault,
+			EsquinasVideoSlice,
+			EsquinasVideoSliceDefaultPrimary,
+			EsquinasVideoSliceVariation,
+			EsquinasVideoSliceDefault,
 			HomeFormSlice,
 			HomeFormSliceDefaultPrimary,
 			HomeFormSliceVariation,

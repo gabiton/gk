@@ -1,0 +1,28 @@
+@use "../../scss/block" as *;
+@use "../../scss/abstracts/form" as *;
+
+.EsquinasSumate {
+    @include light-form;
+    scroll-margin-top: 80px;
+    background: #d0d0d0;
+    padding: rv(50px, 60px) 0;
+    @include responsiveMin("menu-bp") {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+    form {
+        grid-template-columns: repeat(3, 1fr);
+        @include responsive("menu-bp") {
+            grid-template-columns: 1fr;
+        }
+        > *:not(.field) {
+            grid-column: 1 / -1;
+        }
+        .submit button {
+            @include responsiveMin("menu-bp") {
+                width: auto;
+                padding: 0 40px;
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+@use "../../scss/block" as *;
+
+.EsquinasGaleria {
+    scroll-margin-top: 80px;
+    padding: rv(60px, 88px) 0;
+    @include responsiveMin("menu-bp") {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 588/408;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+}

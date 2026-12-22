@@ -1,0 +1,30 @@
+{
+  "id": "esquinas_sumate",
+  "name": "EsquinasSumate",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Formulario Sumate",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título"
+          },
+          "type": "Text"
+        },
+        "button_label": {
+          "config": {
+            "label": "Texto del botón",
+            "placeholder": "Quiero ser parte"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

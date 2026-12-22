@@ -1,0 +1,44 @@
+{
+  "id": "esquinas_form",
+  "name": "EsquinasForm",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Formulario con mensaje",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título"
+          },
+          "type": "Text"
+        },
+        "text": {
+          "config": {
+            "label": "Texto",
+            "multi": "paragraph,strong"
+          },
+          "type": "StructuredText"
+        },
+        "message_placeholder": {
+          "config": {
+            "label": "Texto de ayuda del mensaje",
+            "placeholder": "Compartí tu mensaje..."
+          },
+          "type": "Text"
+        },
+        "button_label": {
+          "config": {
+            "label": "Texto del botón",
+            "placeholder": "Enviar"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

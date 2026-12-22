@@ -1,0 +1,50 @@
+@use "../../scss/block" as *;
+
+.EsquinasHero {
+    min-height: 100dvh;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    // Deja lugar al header fijo.
+    padding: 108px 0 40px;
+    border-bottom: 4px solid $green;
+    @include responsive("menu-bp") {
+        align-items: flex-end;
+        padding: 45dvh 0 40px;
+    }
+    &__bg {
+        @include image-background;
+        @include responsive("menu-bp") {
+            img {
+                object-position: 72% center;
+            }
+        }
+    }
+    .container {
+        position: relative;
+    }
+    &__box {
+        background: $blue2;
+        color: $white;
+        width: 100%;
+        max-width: 596px;
+        min-height: 610px;
+        padding: rv(30px, 50px) rv(24px, 44px);
+        @include responsive("menu-bp") {
+            max-width: none;
+            min-height: 0;
+        }
+        h1 {
+            font-size: rv(32px, 48px);
+            font-weight: 900;
+            line-height: 1.06;
+            text-transform: uppercase;
+            margin-bottom: rv(20px, 40px);
+        }
+        p {
+            font-family: $secondary-font;
+            font-size: rv(19px, 26px);
+            line-height: 1.45;
+        }
+    }
+}

@@ -117,6 +117,7 @@ function validateInput(input: unknown) {
         typeof data.provincia === "string" ? data.provincia.trim() : "";
     const partido =
         typeof data.partido === "string" ? data.partido.trim() : "";
+    const mensaje = typeof data.mensaje === "string" ? data.mensaje.trim() : "";
     const errores: { campo: string; codigo: string; mensaje: string }[] = [];
     const invalidName = (value: string) =>
         !value ||
@@ -170,6 +171,13 @@ function validateInput(input: unknown) {
             });
         }
     }
+    if (mensaje.length > 2000) {
+        errores.push({
+            campo: "mensaje",
+            codigo: "DEMASIADO_LARGO",
+            mensaje: "El mensaje no puede superar los 2000 caracteres.",
+        });
+    }
     if (!email && !telefono) {
         errores.push({
             campo: "email",
@@ -185,7 +193,16 @@ function validateInput(input: unknown) {
         });
     }
 
-    return { nombre, apellido, email, telefono, provincia, partido, errores };
+    return {
+        nombre,
+        apellido,
+        email,
+        telefono,
+        provincia,
+        partido,
+        mensaje,
+        errores,
+    };
 }
 
 export async function POST(request: Request) {
@@ -228,6 +245,7 @@ export async function POST(request: Request) {
         telefono,
         provincia,
         partido,
+        mensaje,
         errores,
     } = validateInput(input);
     if (errores.length) {
@@ -238,6 +256,19 @@ export async function POST(request: Request) {
                 errores,
             },
             422,
+        );
+    }
+
+    // El CRM todavía no tiene un campo confirmado para el mensaje. Hasta que se
+    // configure, avisamos en lugar de descartar lo que la persona escribió.
+    const messageField = process.env.CRM_MESSAGE_FIELD;
+    if (mensaje && !messageField) {
+        return json(
+            {
+                codigo: "MENSAJE_NO_HABILITADO",
+                detail: "Todavía no podemos recibir mensajes. Probá nuevamente más adelante.",
+            },
+            503,
         );
     }
 
@@ -342,6 +373,7 @@ export async function POST(request: Request) {
     if (config.campos.telefono.incluido && telefono) payload.telefono = telefono;
     if (provincia) payload.provincia = provincia;
     if (partido) payload.partido = partido;
+    if (mensaje && messageField) payload[messageField] = mensaje;
 
     try {
         const response = await fetch(config.endpoint_registros, {

@@ -1,0 +1,49 @@
+@use "../../scss/block" as *;
+
+$coral: #f36767;
+
+.EsquinasCifras {
+    background: #181617;
+    color: $white;
+    padding: rv(60px, 88px) 0;
+    @include responsiveMin("menu-bp") {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+    h2 {
+        text-align: center;
+        text-transform: uppercase;
+        font-size: rv(32px, 70px);
+        font-weight: 500;
+        line-height: 1.05;
+        margin-bottom: rv(40px, 60px);
+        strong {
+            display: block;
+            font-weight: 900;
+        }
+    }
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: rv(24px, 40px) 24px;
+        @include responsive("mobile-h") {
+            grid-template-columns: 1fr;
+        }
+        li {
+            border-bottom: 3px solid $coral;
+            padding-bottom: 15px;
+        }
+        span {
+            display: block;
+            font-size: rv(56px, 90px);
+            font-weight: 100;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        p {
+            color: $coral;
+            font-size: rv(18px, 24px);
+            font-weight: 700;
+        }
+    }
+}

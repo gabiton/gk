@@ -1,0 +1,37 @@
+@use "../../scss/block" as *;
+
+.EsquinasFranja {
+    padding: rv(50px, 80px) 0;
+    text-align: center;
+    p {
+        font-family: $secondary-font;
+        font-weight: 700;
+        line-height: 1.15;
+        text-wrap: balance;
+    }
+    &--verde {
+        background: $green;
+        color: $blue;
+        p {
+            font-size: rv(26px, 40px);
+            max-width: 960px;
+            margin: 0 auto;
+        }
+    }
+    &--azul {
+        background: $blue2;
+        color: $white;
+        h2 {
+            text-transform: uppercase;
+            font-size: rv(34px, 64px);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+        p {
+            font-size: rv(32px, 64px);
+            font-weight: 500;
+        }
+    }
+}

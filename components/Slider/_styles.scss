@@ -1,0 +1,89 @@
+@use "../../scss/block" as *;
+
+.Slider {
+    position: relative;
+
+    @include responsive("menu-bp") {
+        padding-bottom: 40px;
+    }
+
+    .swiper {
+        width: 100%;
+    }
+
+    // Swiper mide el alto de las tarjetas: todas igualan a la más alta.
+    .swiper-slide {
+        height: auto;
+    }
+
+    // Los puntos quedan fuera del recorte de Swiper.
+    @include responsive("menu-bp") {
+        .swiper {
+            padding-bottom: 40px;
+            margin-bottom: -40px;
+        }
+    }
+
+    .swiper-pagination-bullets.swiper-pagination-horizontal {
+        display: none;
+        left: 0;
+        bottom: 0;
+        text-align: left;
+        @include responsive("menu-bp") {
+            display: block;
+        }
+        .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            border: 1px solid $blue;
+            background: $white;
+            opacity: 1;
+            transition: 0.3s;
+            &-active {
+                background: $blue;
+            }
+        }
+    }
+
+    &__navigation {
+        position: absolute;
+        z-index: 12;
+        top: 50%;
+        margin-top: -25px;
+        background: $blue2;
+        width: 50px;
+        aspect-ratio: 1;
+        border-radius: 100%;
+        border: 2px solid $green;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        color: $green;
+        @include responsive("menu-bp") {
+            display: none;
+        }
+        &:hover {
+            color: $blue;
+            background: $green;
+            cursor: pointer;
+        }
+        svg {
+            display: block;
+        }
+        &--prev {
+            left: -80px;
+            svg {
+                transform: scaleX(-1);
+            }
+        }
+        &--next {
+            right: -80px;
+        }
+    }
+
+    // Sin nada más para mostrar, no hacen falta las flechas.
+    &:has(.swiper-pagination-lock) &__navigation {
+        display: none;
+    }
+}

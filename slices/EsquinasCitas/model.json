@@ -1,0 +1,43 @@
+{
+  "id": "esquinas_citas",
+  "name": "EsquinasCitas",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Carrusel de testimonios escritos",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "items": {
+          "config": {
+            "fields": {
+              "quote": {
+                "config": {
+                  "label": "Testimonio"
+                },
+                "type": "Text"
+              },
+              "name": {
+                "config": {
+                  "label": "Nombre"
+                },
+                "type": "Text"
+              },
+              "place": {
+                "config": {
+                  "label": "Lugar"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Testimonios"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

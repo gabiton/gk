@@ -1,0 +1,15 @@
+@use "../block" as *;
+
+/* Etiqueta verde de título de sección (igual a "Lo que creo" y "Sobre mí") */
+.sectionTag {
+    display: table;
+    background: $green;
+    padding: 8px 16px;
+    margin-bottom: 15px;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: normal;
+    color: $blue;
+    line-height: 1;
+    text-transform: uppercase;
+}

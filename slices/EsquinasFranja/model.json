@@ -1,0 +1,45 @@
+{
+  "id": "esquinas_franja",
+  "name": "EsquinasFranja",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Franja verde con una frase",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Verde",
+      "primary": {
+        "text": {
+          "config": {
+            "label": "Frase"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    },
+    {
+      "description": "Franja azul con título y subtítulo",
+      "docURL": "",
+      "id": "azul",
+      "imageUrl": "",
+      "name": "Azul",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título"
+          },
+          "type": "Text"
+        },
+        "subtitle": {
+          "config": {
+            "label": "Subtítulo"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

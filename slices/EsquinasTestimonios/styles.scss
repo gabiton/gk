@@ -1,0 +1,55 @@
+@use "../../scss/block" as *;
+
+.EsquinasTestimonios {
+    scroll-margin-top: 80px;
+    overflow: hidden;
+    padding: rv(60px, 88px) 0 rv(40px, 60px);
+    @include responsiveMin("menu-bp") {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+    &__item {
+        .videoCover {
+            margin-bottom: 15px;
+            img {
+                aspect-ratio: 384/603;
+            }
+        }
+        h3 {
+            color: $blue;
+            font-weight: 900;
+            font-size: rv(18px, 22px);
+            line-height: 1.3;
+        }
+        .date {
+            font-family: $secondary-font;
+            color: $blue;
+            font-size: rv(15px, 17px);
+        }
+    }
+
+    // Las tarjetas siguientes se asoman, como en "En todos lados".
+    .Slider--peek .swiper {
+        overflow: visible;
+        &:before,
+        &:after {
+            width: 1000px;
+            height: 100%;
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 100%;
+            background: linear-gradient(
+                to right,
+                rgba($lgrey, 0.3) 0%,
+                $lgrey 25%
+            );
+            z-index: 10;
+        }
+        &:after {
+            left: unset;
+            right: 100%;
+            transform: scaleX(-1);
+        }
+    }
+}

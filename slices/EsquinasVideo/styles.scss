@@ -1,0 +1,17 @@
+@use "../../scss/block" as *;
+
+.EsquinasVideo {
+    padding-top: rv(60px, 88px);
+    @include responsiveMin("menu-bp") {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+    .videoCover {
+        img {
+            aspect-ratio: 16 / 9;
+        }
+        &__play {
+            background-size: auto rv(44px, 80px);
+        }
+    }
+}

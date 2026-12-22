@@ -1,0 +1,111 @@
+@use "./variables" as *;
+
+/* Formulario de la home (HomeForm) sobre fondo claro */
+@mixin light-form() {
+    form {
+        display: grid;
+        gap: 20px;
+    }
+    .field {
+        input,
+        select,
+        textarea {
+            display: block;
+            width: 100%;
+            height: 43px;
+            padding: 0 20px;
+            font-family: $default-font;
+            font-size: 17px;
+            background: $white;
+            border: 1px solid $white;
+            border-radius: 24px;
+            transition: 0.3s;
+            &:focus {
+                outline: none;
+                border-color: $green;
+            }
+            &:disabled {
+                cursor: not-allowed;
+                opacity: 0.65;
+            }
+        }
+        textarea {
+            height: 180px;
+            padding: 16px 20px;
+            line-height: 1.4;
+            resize: vertical;
+        }
+        select {
+            color: #a5a5a5;
+            cursor: pointer;
+            &.is-selected {
+                color: $black;
+            }
+        }
+        ::placeholder {
+            color: #a5a5a5;
+        }
+    }
+    .submit button {
+        width: 100%;
+        height: 43px;
+        padding: 0 20px;
+        background: $green;
+        color: $blue;
+        font-size: 17px;
+        font-weight: 800;
+        border-radius: 24px;
+        transition: 0.3s;
+        &:hover {
+            color: $green;
+            background: $blue;
+            cursor: pointer;
+        }
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+    }
+    .HomeForm__consent {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        color: $blue;
+        font-size: 14px;
+        label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        input {
+            flex: none;
+            width: 18px;
+            height: 18px;
+            accent-color: $green;
+        }
+        a {
+            color: $blue;
+            text-decoration: underline;
+        }
+    }
+    .HomeForm__errors {
+        color: #b3261e;
+        font-size: 14px;
+    }
+    .HomeForm__feedback {
+        margin: 0;
+        padding: 30px;
+        text-align: center;
+        font-size: 18px;
+        color: $white;
+        background: $blue2;
+        border-radius: 20px;
+        a {
+            color: $green;
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}

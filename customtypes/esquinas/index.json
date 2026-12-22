@@ -1,0 +1,73 @@
+{
+  "format": "page",
+  "id": "esquinas",
+  "json": {
+    "Main": {
+      "slices": {
+        "config": {
+          "choices": {
+            "esquinas_hero": {
+              "type": "SharedSlice"
+            },
+            "esquinas_form": {
+              "type": "SharedSlice"
+            },
+            "esquinas_cifras": {
+              "type": "SharedSlice"
+            },
+            "esquinas_franja": {
+              "type": "SharedSlice"
+            },
+            "esquinas_video": {
+              "type": "SharedSlice"
+            },
+            "esquinas_testimonios": {
+              "type": "SharedSlice"
+            },
+            "esquinas_citas": {
+              "type": "SharedSlice"
+            },
+            "esquinas_galeria": {
+              "type": "SharedSlice"
+            },
+            "esquinas_sumate": {
+              "type": "SharedSlice"
+            }
+          }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        },
+        "type": "Text"
+      },
+      "meta_description": {
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        },
+        "type": "Text"
+      },
+      "meta_image": {
+        "config": {
+          "constraint": {
+            "height": 1260,
+            "width": 2400
+          },
+          "label": "Meta Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      }
+    }
+  },
+  "label": "Esquinas",
+  "repeatable": false,
+  "status": true
+}

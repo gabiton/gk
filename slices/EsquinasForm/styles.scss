@@ -1,0 +1,48 @@
+@use "../../scss/block" as *;
+@use "../../scss/abstracts/form" as *;
+
+.EsquinasForm {
+    scroll-margin-top: 80px;
+    background: #d0d0d0;
+    padding: rv(60px, 88px) 0;
+    border-bottom: 4px solid $green;
+    @include responsiveMin("menu-bp") {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 60px;
+        @include responsive("menu-bp") {
+            grid-template-columns: 1fr;
+        }
+    }
+    &__text {
+        color: $blue;
+        h2 {
+            font-size: rv(30px, 40px);
+            font-weight: 900;
+            text-wrap: balance;
+            margin-bottom: 20px;
+        }
+        p {
+            font-family: $secondary-font;
+            font-size: rv(19px, 24px);
+            line-height: 1.4;
+        }
+    }
+    &__form {
+        @include light-form;
+        form {
+            grid-template-columns: 1fr 1fr;
+            @include responsive("mobile-v") {
+                grid-template-columns: 1fr;
+            }
+            > *:not(.field),
+            .field--message {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+}

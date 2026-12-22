@@ -6,6 +6,8 @@
 @use "./base/base";
 @use "./layout/page";
 @use "./layout/posts";
+@use "./layout/sectionTag";
+@use "./layout/videoCover";
 @use "./vendors/swiper";
 @use "../components/Layout/Header/styles" as header-styles;
 @use "../components/Layout/Header/Logo/styles" as logo-styles;
@@ -18,9 +20,20 @@
 @use "../components/Layout/Container/styles" as container-styles;
 @use "../components/Layout/Container/Content/styles" as content-styles;
 @use "../components/Layout/Container/Sidebar/styles" as sidebar-styles;
+@use "../components/Slider/styles" as slider-styles;
+@use "../components/VideoPopup/styles" as video-popup-styles;
 
 @use "../slices/HomeHero/styles" as HomeHero;
 @use "../slices/HomeForm/styles" as HomeForm;
 @use "../slices/EnTodosLados/styles" as EnTodosLados;
 @use "../slices/LoQueCreo/styles" as LoQueCreo;
 @use "../slices/SobreMi/styles" as SobreMi;
+@use "../slices/EsquinasHero/styles" as EsquinasHero;
+@use "../slices/EsquinasForm/styles" as EsquinasForm;
+@use "../slices/EsquinasCifras/styles" as EsquinasCifras;
+@use "../slices/EsquinasFranja/styles" as EsquinasFranja;
+@use "../slices/EsquinasVideo/styles" as EsquinasVideo;
+@use "../slices/EsquinasTestimonios/styles" as EsquinasTestimonios;
+@use "../slices/EsquinasCitas/styles" as EsquinasCitas;
+@use "../slices/EsquinasGaleria/styles" as EsquinasGaleria;
+@use "../slices/EsquinasSumate/styles" as EsquinasSumate;

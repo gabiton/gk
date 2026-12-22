@@ -1,0 +1,42 @@
+{
+  "id": "esquinas_hero",
+  "name": "EsquinasHero",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Portada con foto y recuadro de texto",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Título"
+          },
+          "type": "Text"
+        },
+        "text": {
+          "config": {
+            "label": "Texto",
+            "multi": "paragraph,strong"
+          },
+          "type": "StructuredText"
+        },
+        "desktop_image": {
+          "config": {
+            "label": "Imagen de escritorio"
+          },
+          "type": "Image"
+        },
+        "mobile_image": {
+          "config": {
+            "label": "Imagen para móvil"
+          },
+          "type": "Image"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
