@@ -14,11 +14,6 @@
     }
     &__bg {
         @include image-background;
-        @include responsive("menu-bp") {
-            img {
-                object-position: 72% center;
-            }
-        }
     }
     .container {
         position: relative;
