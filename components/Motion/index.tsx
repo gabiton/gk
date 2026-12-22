@@ -26,7 +26,7 @@ const REVEAL = [
     ".EsquinasTestimonios .Slider",
     ".EsquinasCitas__hr",
     ".EsquinasCitas .Slider",
-    ".EsquinasGaleria .Slider",
+    ".EsquinasGaleria__mosaic",
     ".EsquinasSumate .container > :not(.sectionTag)",
 ].join();
 

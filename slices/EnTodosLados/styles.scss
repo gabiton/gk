@@ -349,6 +349,16 @@
             grid-template-columns: repeat(1, 1fr);
         }
 
+        &__link {
+            display: none;
+            @include responsive("menu-bp") {
+                display: block;
+                position: absolute;
+                inset: 0;
+                z-index: 10;
+            }
+        }
+
         &--slider {
             display: block;
             position: relative;
@@ -356,24 +366,34 @@
             .swiper {
                 width: 100%;
                 @include responsive("menu-bp") {
-                    padding-bottom: 20px;
+                    padding-bottom: 30px;
                 }
             }
 
             .swiper-slide {
                 height: auto;
+                // Tarjetas parejas: el borde lo pone la tarjeta y se recorta
+                // el del recuadro de X.
                 @include responsive("menu-bp") {
                     position: relative;
-                    &:before {
-                        top: 0;
-                        bottom: 100px;
-                        left: 0;
-                        content: "";
-                        z-index: 10;
-                        position: absolute;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    overflow: hidden;
+                    background: $white;
+                    border-radius: 10px;
+                    .twitter-tweet {
                         width: 100%;
+                        margin: 0 !important;
+                    }
+                    iframe {
+                        clip-path: inset(1px round 12px);
                     }
                 }
+            }
+
+            &:has(.swiper-pagination-lock) .EnTodosLados__navigation {
+                display: none;
             }
 
             .swiper-pagination-bullets.swiper-pagination-horizontal {

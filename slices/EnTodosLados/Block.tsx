@@ -332,12 +332,12 @@ export function Block({
 
                 <div
                     className={`EnTodosLados__tweets${
-                        tweetUrls.length > 3
+                        tweetUrls.length > 1
                             ? " EnTodosLados__tweets--slider"
                             : ""
                     }`}
                 >
-                    {tweetUrls.length > 3 ? (
+                    {tweetUrls.length > 1 ? (
                         <>
                             <SliderArrow
                                 direction="prev"
@@ -362,6 +362,16 @@ export function Block({
                                 {tweetUrls.map((url) => (
                                     <SwiperSlide key={url}>
                                         {renderTweet(url)}
+                                        {/* En mobile cubre el recuadro de X, que
+                                            no deja deslizar: al tocar, abre la
+                                            publicación. */}
+                                        <a
+                                            className="EnTodosLados__tweets__link"
+                                            href={url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="Ver esta publicación en X"
+                                        />
                                     </SwiperSlide>
                                 ))}
                             </Swiper>
