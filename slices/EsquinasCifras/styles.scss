@@ -33,7 +33,26 @@ $coral: #f36767;
             border-color: $white;
         }
     }
+    // Pasa solo cada 3 segundos: el giro es más corto para poder leer.
+    @media (prefers-reduced-motion: no-preference) {
+        .Counter__strip {
+            transition-duration: 1s;
+        }
+    }
+    // Acá los puntos se ven también en escritorio.
+    .Slider {
+        padding-bottom: 50px;
+        .swiper {
+            padding-bottom: 50px;
+            margin-bottom: -50px;
+        }
+        &__navigation {
+            margin-top: -50px;
+        }
+    }
     .Slider .swiper-pagination-bullets.swiper-pagination-horizontal {
+        display: block;
+        text-align: center;
         .swiper-pagination-bullet {
             border-color: $coral;
             background: transparent;

@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 import type { SwiperOptions } from "swiper/types";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -50,30 +50,86 @@ const threeColumns: SwiperOptions["breakpoints"] = {
 
 /**
  * Carrusel del sitio: flechas en escritorio y puntos en mobile.
+ * Con autoplayDelay (en milisegundos) pasa solo mientras está en pantalla, y
+ * espera si el mouse o el foco del teclado están encima.
  */
 export function Slider({
     slides,
     breakpoints = threeColumns,
     className = "",
+    autoplayDelay,
 }: {
     slides: ReactNode[];
     breakpoints?: SwiperOptions["breakpoints"];
     className?: string;
+    autoplayDelay?: number;
 }) {
     const swiperRef = useRef<SwiperInstance | null>(null);
+    const rootRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        const root = rootRef.current;
+        if (!autoplayDelay || !root) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            swiperRef.current?.autoplay.stop();
+            return;
+        }
+
+        let visible = false;
+        let focused = false;
+        const sync = () => {
+            const autoplay = swiperRef.current?.autoplay;
+            if (visible && !focused) autoplay?.start();
+            else autoplay?.stop();
+        };
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                visible = entry.isIntersecting;
+                sync();
+            },
+            { threshold: 0.35 },
+        );
+        const handleFocus = (event: FocusEvent) => {
+            focused = (event.target as Element).matches(":focus-visible");
+            sync();
+        };
+        const handleBlur = () => {
+            focused = false;
+            sync();
+        };
+        observer.observe(root);
+        root.addEventListener("focusin", handleFocus);
+        root.addEventListener("focusout", handleBlur);
+
+        return () => {
+            observer.disconnect();
+            root.removeEventListener("focusin", handleFocus);
+            root.removeEventListener("focusout", handleBlur);
+        };
+    }, [autoplayDelay]);
 
     return (
-        <div className={`Slider ${className}`.trim()}>
+        <div className={`Slider ${className}`.trim()} ref={rootRef}>
             <Arrow
                 direction="prev"
                 onClick={() => swiperRef.current?.slidePrev()}
             />
             <Swiper
-                modules={[Pagination]}
+                modules={[Autoplay, Pagination]}
                 onSwiper={(swiper) => {
                     swiperRef.current = swiper;
                 }}
                 pagination={{ clickable: true }}
+                autoplay={
+                    autoplayDelay
+                        ? {
+                              delay: autoplayDelay,
+                              disableOnInteraction: false,
+                              pauseOnMouseEnter: true,
+                          }
+                        : false
+                }
+                rewind={Boolean(autoplayDelay)}
                 spaceBetween={24}
                 breakpoints={breakpoints}
             >
