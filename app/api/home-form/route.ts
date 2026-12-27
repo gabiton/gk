@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 
+import { crmForms } from "@/lib/crmForms";
+
 export const runtime = "nodejs";
 
-const integrationId =
-    process.env.CRM_FORM_ID || "3ea2acd4-6503-42c1-ae1d-046371f7d497";
 const apiBase = "https://pba27.lat/api/integraciones/v1";
 const requestTimeoutMs = 10_000;
 
@@ -14,6 +14,7 @@ type IntegrationConfig = {
         telefono: { incluido: boolean; requerido: boolean };
         email: { incluido: boolean; requerido: boolean };
         al_menos_un_contacto: boolean;
+        mensaje?: { incluido?: boolean; requerido?: boolean };
         provincia?: {
             incluido?: boolean;
             requerido?: boolean;
@@ -59,7 +60,26 @@ function json(data: unknown, status = 200) {
     });
 }
 
-async function getIntegrationConfig(): Promise<IntegrationConfig | null> {
+/** Formulario pedido en ?formulario=; sin el parámetro, el de la home. */
+function getForm(request: Request) {
+    const name = new URL(request.url).searchParams.get("formulario") ?? "home";
+    return Object.hasOwn(crmForms, name)
+        ? crmForms[name as keyof typeof crmForms]
+        : null;
+}
+
+const unknownForm = () =>
+    json(
+        {
+            codigo: "FORMULARIO_NO_DISPONIBLE",
+            detail: "El formulario no está disponible.",
+        },
+        404,
+    );
+
+async function getIntegrationConfig(
+    integrationId: string,
+): Promise<IntegrationConfig | null> {
     try {
         const response = await fetch(
             `${apiBase}/formularios/${integrationId}/configuracion`,
@@ -89,8 +109,11 @@ async function getIntegrationConfig(): Promise<IntegrationConfig | null> {
     }
 }
 
-export async function GET() {
-    const config = await getIntegrationConfig();
+export async function GET(request: Request) {
+    const form = getForm(request);
+    if (!form) return unknownForm();
+
+    const config = await getIntegrationConfig(form.id);
     if (!config) {
         return json({ error: "CONFIGURACION_NO_DISPONIBLE" }, 503);
     }
@@ -117,7 +140,13 @@ function validateInput(input: unknown) {
         typeof data.provincia === "string" ? data.provincia.trim() : "";
     const partido =
         typeof data.partido === "string" ? data.partido.trim() : "";
-    const mensaje = typeof data.mensaje === "string" ? data.mensaje.trim() : "";
+    // El CRM guarda el mensaje en una línea y rechaza los saltos.
+    const mensaje =
+        typeof data.mensaje === "string"
+            ? data.mensaje.replace(/[\s\u0000-\u001f\u007f-\u009f]+/g, " ").trim()
+            : "";
+    const avisoVersion =
+        typeof data.aviso_version === "string" ? data.aviso_version : "";
     const errores: { campo: string; codigo: string; mensaje: string }[] = [];
     const invalidName = (value: string) =>
         !value ||
@@ -171,11 +200,11 @@ function validateInput(input: unknown) {
             });
         }
     }
-    if (mensaje.length > 2000) {
+    if (mensaje.length > 1000) {
         errores.push({
             campo: "mensaje",
             codigo: "DEMASIADO_LARGO",
-            mensaje: "El mensaje no puede superar los 2000 caracteres.",
+            mensaje: "El mensaje no puede superar los 1000 caracteres.",
         });
     }
     if (!email && !telefono) {
@@ -201,11 +230,15 @@ function validateInput(input: unknown) {
         provincia,
         partido,
         mensaje,
+        avisoVersion,
         errores,
     };
 }
 
 export async function POST(request: Request) {
+    const form = getForm(request);
+    if (!form) return unknownForm();
+
     const idempotencyKey = request.headers.get("Idempotency-Key") || "";
     if (
         !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
@@ -246,6 +279,7 @@ export async function POST(request: Request) {
         provincia,
         partido,
         mensaje,
+        avisoVersion,
         errores,
     } = validateInput(input);
     if (errores.length) {
@@ -259,20 +293,7 @@ export async function POST(request: Request) {
         );
     }
 
-    // El CRM todavía no tiene un campo confirmado para el mensaje. Hasta que se
-    // configure, avisamos en lugar de descartar lo que la persona escribió.
-    const messageField = process.env.CRM_MESSAGE_FIELD;
-    if (mensaje && !messageField) {
-        return json(
-            {
-                codigo: "MENSAJE_NO_HABILITADO",
-                detail: "Todavía no podemos recibir mensajes. Probá nuevamente más adelante.",
-            },
-            503,
-        );
-    }
-
-    const config = await getIntegrationConfig();
+    const config = await getIntegrationConfig(form.id);
     if (!config) {
         return json(
             {
@@ -289,6 +310,44 @@ export async function POST(request: Request) {
                 detail: "El formulario no está recibiendo respuestas por el momento.",
             },
             409,
+        );
+    }
+
+    // Se envía la versión del aviso que la persona aceptó, nunca otra.
+    if (avisoVersion !== config.aviso.version) {
+        return json(
+            {
+                codigo: "AVISO_DESACTUALIZADO",
+                detail: "El aviso de privacidad cambió. Revisalo y volvé a aceptarlo para enviar. Si el aviso no cambia, actualizá la página.",
+            },
+            409,
+        );
+    }
+
+    // Si el CRM dejara de recibir el mensaje, avisamos en lugar de descartarlo.
+    if (mensaje && !config.campos.mensaje?.incluido) {
+        return json(
+            {
+                codigo: "MENSAJE_NO_HABILITADO",
+                detail: "Todavía no podemos recibir mensajes. Probá nuevamente más adelante.",
+            },
+            503,
+        );
+    }
+    if (!mensaje && config.campos.mensaje?.requerido) {
+        return json(
+            {
+                codigo: "DATOS_INVALIDOS",
+                detail: "Revisá los datos ingresados.",
+                errores: [
+                    {
+                        campo: "mensaje",
+                        codigo: "REQUERIDO",
+                        mensaje: "Escribí tu mensaje.",
+                    },
+                ],
+            },
+            422,
         );
     }
 
@@ -322,7 +381,7 @@ export async function POST(request: Request) {
         return json(
             {
                 codigo: "DATOS_INVALIDOS",
-                detail: "RevisÃ¡ la provincia y el municipio seleccionados.",
+                detail: "Revisá la provincia y el municipio seleccionados.",
                 errores: erroresUbicacion,
             },
             422,
@@ -352,7 +411,7 @@ export async function POST(request: Request) {
         );
     }
 
-    const token = process.env.CRM_TOKEN;
+    const token = process.env[form.tokenEnv];
     if (!token) {
         return json(
             {
@@ -373,7 +432,7 @@ export async function POST(request: Request) {
     if (config.campos.telefono.incluido && telefono) payload.telefono = telefono;
     if (provincia) payload.provincia = provincia;
     if (partido) payload.partido = partido;
-    if (mensaje && messageField) payload[messageField] = mensaje;
+    if (mensaje) payload.mensaje = mensaje;
 
     try {
         const response = await fetch(config.endpoint_registros, {
@@ -403,6 +462,8 @@ export async function POST(request: Request) {
                 detail:
                     result.codigo === "DATOS_INVALIDOS"
                         ? "Revisá los datos ingresados."
+                        : result.codigo === "AVISO_DESACTUALIZADO"
+                          ? "El aviso de privacidad cambió. Revisalo y volvé a aceptarlo para enviar."
                         : "No se pudo completar el envío. Probá nuevamente más tarde.",
                 errores: result.errores?.map(({ campo, codigo, mensaje }) => ({
                     campo,

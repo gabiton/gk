@@ -20,6 +20,8 @@ const EsquinasForm = ({ slice }: EsquinasFormProps) => (
             </div>
             <div className="EsquinasForm__form">
                 <Form
+                    formulario="testimonios"
+                    successMessage="Recibimos tu mensaje. ¡Gracias por contarnos!"
                     messagePlaceholder={
                         slice.primary.message_placeholder ||
                         "Compartí tu mensaje..."

@@ -2,12 +2,15 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
+import type { CrmFormName } from "@/lib/crmForms";
+
 type FormConfig = {
     recepcion_habilitada: boolean;
     campos: {
         telefono: { incluido: boolean; requerido: boolean };
         email: { incluido: boolean; requerido: boolean };
         al_menos_un_contacto: boolean;
+        mensaje?: { incluido?: boolean; requerido?: boolean };
         provincia?: { opciones?: unknown[]; defecto?: unknown };
         partido?: {
             incluido: boolean;
@@ -69,16 +72,28 @@ function getLocationValue(raw: unknown) {
     return toLocationOption(raw)?.value ?? "";
 }
 
+async function loadConfig(endpoint: string) {
+    const response = await fetch(endpoint, { cache: "no-store" });
+    if (!response.ok) throw new Error("No se pudo cargar el formulario");
+    return (await response.json()) as FormConfig;
+}
+
 type FormProps = {
+    /** Formulario del CRM que recibe los datos. */
+    formulario?: CrmFormName;
     /** Suma el campo de mensaje, con este texto de ayuda. */
     messagePlaceholder?: string;
     submitLabel?: string;
+    successMessage?: string;
 };
 
 export function Form({
+    formulario = "home",
     messagePlaceholder,
     submitLabel = "Quiero ser parte",
+    successMessage = "Datos recibidos. Gracias por sumarte!",
 }: FormProps = {}) {
+    const endpoint = `/api/home-form?formulario=${formulario}`;
     const partidosListId = useId();
     const [config, setConfig] = useState<FormConfig | null>(null);
     const [configError, setConfigError] = useState(false);
@@ -101,21 +116,17 @@ export function Form({
     const partidoEnabled =
         Boolean(selectedProvince) && selectedProvince === partidoProvince;
 
+    const campos = config?.campos;
     useEffect(() => {
-        if (!config) return;
-        setSelectedProvince(getLocationValue(config.campos.provincia?.defecto));
+        if (!campos) return;
+        setSelectedProvince(getLocationValue(campos.provincia?.defecto));
         setPartidoSearch("");
-    }, [config]);
+    }, [campos]);
 
     useEffect(() => {
         let active = true;
 
-        fetch("/api/home-form", { cache: "no-store" })
-            .then(async (response) => {
-                if (!response.ok)
-                    throw new Error("No se pudo cargar el formulario");
-                return (await response.json()) as FormConfig;
-            })
+        loadConfig(endpoint)
             .then((data) => {
                 if (active) setConfig(data);
             })
@@ -126,7 +137,7 @@ export function Form({
         return () => {
             active = false;
         };
-    }, []);
+    }, [endpoint]);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -199,6 +210,7 @@ export function Form({
             partido: partidoEnabled ? (matchingPartido?.value ?? "") : "",
             ...(mensaje ? { mensaje } : {}),
             consentimiento,
+            aviso_version: config.aviso.version,
         };
         const serializedPayload = JSON.stringify(payload);
         const submission =
@@ -210,7 +222,7 @@ export function Form({
         submitting.current = true;
         setSending(true);
         try {
-            const response = await fetch("/api/home-form", {
+            const response = await fetch(endpoint, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -229,6 +241,14 @@ export function Form({
                     setPendingSubmission(null);
                 }
                 setFieldErrors(result.errores ?? []);
+                if (result.codigo === "AVISO_DESACTUALIZADO") {
+                    // Muestra el aviso nuevo y pide aceptarlo otra vez.
+                    const checkbox = form.elements.namedItem("consentimiento");
+                    if (checkbox instanceof HTMLInputElement)
+                        checkbox.checked = false;
+                    const { aviso } = await loadConfig(endpoint);
+                    setConfig((current) => current && { ...current, aviso });
+                }
                 if (result.codigo === "RECEPCION_PAUSADA" && config) {
                     setConfig({ ...config, recepcion_habilitada: false });
                 }
@@ -247,7 +267,7 @@ export function Form({
             );
             setPartidoSearch("");
             setPendingSubmission(null);
-            setFeedback("Datos recibidos. Gracias por sumarte!");
+            setFeedback(successMessage);
             setSubmittedSuccessfully(true);
         } catch {
             setFeedback(
@@ -285,14 +305,14 @@ export function Form({
 
     return (
         <form onSubmit={handleSubmit}>
-            {messagePlaceholder && (
+            {messagePlaceholder && config.campos.mensaje?.incluido && (
                 <div className="field field--message">
                     <textarea
                         name="mensaje"
                         placeholder={messagePlaceholder}
                         aria-label="Mensaje"
-                        maxLength={2000}
-                        required
+                        maxLength={1000}
+                        required={config.campos.mensaje.requerido}
                         disabled={sending}
                     />
                 </div>

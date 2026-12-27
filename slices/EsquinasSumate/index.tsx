@@ -18,7 +18,10 @@ const EsquinasSumate = ({ slice }: EsquinasSumateProps) => (
             {slice.primary.title && (
                 <h2 className="sectionTag">{slice.primary.title}</h2>
             )}
-            <Form submitLabel={slice.primary.button_label || undefined} />
+            <Form
+                formulario="sumate"
+                submitLabel={slice.primary.button_label || undefined}
+            />
         </Container>
     </section>
 );
