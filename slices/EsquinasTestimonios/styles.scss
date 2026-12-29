@@ -51,5 +51,12 @@
             right: 100%;
             transform: scaleX(-1);
         }
+        // En celular la foto sigue limpia hasta el borde de la pantalla.
+        @include responsive("menu-bp") {
+            &:before,
+            &:after {
+                display: none;
+            }
+        }
     }
 }
