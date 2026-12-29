@@ -1,7 +1,8 @@
 @use "../../scss/block" as *;
 
 .HomeHero {
-    height: 100dvh;
+    // svh: no cambia cuando la barra del navegador se achica al scrollear.
+    height: 100svh;
     position: relative;
     border-bottom: 4px solid $green;
     &__bg {

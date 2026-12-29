@@ -178,9 +178,7 @@ export function Motion() {
 
         const touch = !window.matchMedia("(hover: hover)").matches;
         // Lenis escucha cada movimiento del dedo y traba el scroll del celular.
-        const native =
-            touch && pathname.toLowerCase().startsWith("/lasesquinasdekato");
-        const cleanups = [smoothScroll(native), reveal()];
+        const cleanups = [smoothScroll(touch), reveal()];
         // En pantallas táctiles el parallax se traba con el scroll nativo.
         if (!touch) cleanups.push(parallax());
 
