@@ -1,7 +1,8 @@
 @use "../../scss/block" as *;
 
 .EsquinasHero {
-    min-height: 100dvh;
+    // svh: no cambia cuando la barra del navegador se achica al scrollear.
+    min-height: 100svh;
     position: relative;
     display: flex;
     align-items: center;
@@ -10,7 +11,7 @@
     border-bottom: 4px solid $green;
     @include responsive("menu-bp") {
         align-items: flex-end;
-        padding: 45dvh 0 40px;
+        padding: 45svh 0 40px;
     }
     &__bg {
         @include image-background;

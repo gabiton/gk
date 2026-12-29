@@ -38,13 +38,15 @@ const PARALLAX_FRAME =
     ".HomeForm__bg video, .SobreMi__content figure img, .EsquinasVideo .videoCover :is(img, video)";
 const FRAME_SCALE = 1.16;
 
-function smoothScroll() {
-    const lenis = new Lenis({
-        autoRaf: true,
-        allowNestedScroll: true,
-        // Con un popup abierto la página de atrás queda quieta.
-        virtualScroll: () => document.body.style.overflow !== "hidden",
-    });
+function smoothScroll(native: boolean) {
+    const lenis = native
+        ? null
+        : new Lenis({
+              autoRaf: true,
+              allowNestedScroll: true,
+              // Con un popup abierto la página de atrás queda quieta.
+              virtualScroll: () => document.body.style.overflow !== "hidden",
+          });
 
     // Links a una sección de esta misma página: desliza en vez de saltar.
     const handleClick = (event: MouseEvent) => {
@@ -72,13 +74,14 @@ function smoothScroll() {
         event.preventDefault();
         window.history.pushState(null, "", link.hash);
         document.body.classList.remove("menu-open");
-        lenis.scrollTo(target);
+        if (lenis) lenis.scrollTo(target);
+        else target.scrollIntoView({ behavior: "smooth" });
     };
     document.addEventListener("click", handleClick);
 
     return () => {
         document.removeEventListener("click", handleClick);
-        lenis.destroy();
+        lenis?.destroy();
     };
 }
 
@@ -173,10 +176,13 @@ export function Motion() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
             return;
 
-        const cleanups = [smoothScroll(), reveal()];
+        const touch = !window.matchMedia("(hover: hover)").matches;
+        // Lenis escucha cada movimiento del dedo y traba el scroll del celular.
+        const native =
+            touch && pathname.toLowerCase().startsWith("/lasesquinasdekato");
+        const cleanups = [smoothScroll(native), reveal()];
         // En pantallas táctiles el parallax se traba con el scroll nativo.
-        if (window.matchMedia("(hover: hover)").matches)
-            cleanups.push(parallax());
+        if (!touch) cleanups.push(parallax());
 
         return () => cleanups.forEach((cleanup) => cleanup());
     }, [pathname]);

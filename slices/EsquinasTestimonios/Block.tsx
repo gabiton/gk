@@ -12,6 +12,13 @@ type Testimonio = {
     date: string;
 };
 
+// En celular entra una tarjeta y media: se nota que hay más.
+const breakpoints = {
+    0: { slidesPerView: 1.5, spaceBetween: 16 },
+    640: { slidesPerView: 2.5, spaceBetween: 24 },
+    1024: { slidesPerView: 3, spaceBetween: 24 },
+};
+
 export function Block({ items }: { items: Testimonio[] }) {
     const [active, setActive] = useState<Testimonio | null>(null);
     const close = useCallback(() => setActive(null), []);
@@ -20,6 +27,7 @@ export function Block({ items }: { items: Testimonio[] }) {
         <>
             <Slider
                 className="Slider--peek"
+                breakpoints={breakpoints}
                 slides={items.map((item, index) => (
                     <article className="EsquinasTestimonios__item" key={index}>
                         <figure className="videoCover">
