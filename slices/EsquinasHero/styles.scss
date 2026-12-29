@@ -20,7 +20,6 @@
         position: relative;
     }
     &__kicker {
-        font-size: rv(22px, 30px);
         margin: 0 0 10px;
         @include responsiveMin("menu-bp") {
             margin-left: 24px;
