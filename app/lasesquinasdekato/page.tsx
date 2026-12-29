@@ -30,8 +30,6 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
         title: data.meta_title || "Esquinas",
         description: data.meta_description || "",
-        // Sacar esta línea cuando la página se lance.
-        robots: { index: false, follow: false },
         openGraph: isFilled.image(data.meta_image)
             ? { images: [data.meta_image.url] }
             : undefined,
