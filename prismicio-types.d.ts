@@ -599,6 +599,16 @@ export interface EsquinasCifrasSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	items: prismic.GroupField<Simplify<EsquinasCifrasSliceDefaultPrimaryItemsItem>>;
+	
+	/**
+	 * Fuente de los números field in *EsquinasCifras → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_cifras.default.primary.source
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	source: prismic.RichTextField;
 }
 
 /**
@@ -904,6 +914,16 @@ export type EsquinasGaleriaSlice = prismic.SharedSlice<"esquinas_galeria", Esqui
  * Primary content in *EsquinasHero → Default → Primary*
  */
 export interface EsquinasHeroSliceDefaultPrimary {
+	/**
+	 * Volanta (arriba del recuadro) field in *EsquinasHero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: esquinas_hero.default.primary.kicker
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	kicker: prismic.KeyTextField;
+	
 	/**
 	 * Título field in *EsquinasHero → Default → Primary*
 	 *

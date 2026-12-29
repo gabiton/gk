@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
         return [
             {
                 source: "/esquinas",
-                destination: "/lasesquinasdeKato",
+                destination: "/lasesquinasdekato",
                 permanent: false,
             },
         ];
@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
         return [
             {
                 source: "/lasesquinasdekato",
-                destination: "/lasesquinasdeKato",
+                destination: "/lasesquinasdekato",
             },
         ];
     },

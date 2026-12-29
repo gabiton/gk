@@ -1,5 +1,5 @@
-import type { Content } from "@prismicio/client";
-import type { SliceComponentProps } from "@prismicio/react";
+import { isFilled, type Content } from "@prismicio/client";
+import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 
 import { Counter } from "@/components/Counter";
 import { Container } from "@/components/Layout/Container";
@@ -11,7 +11,7 @@ export type EsquinasCifrasProps =
 const PER_SLIDE = 4;
 
 const EsquinasCifras = ({ slice }: EsquinasCifrasProps) => {
-    const { title, title_bold } = slice.primary;
+    const { title, title_bold, source } = slice.primary;
     const items = slice.primary.items.filter((item) => item.number);
     const pages = Array.from(
         { length: Math.ceil(items.length / PER_SLIDE) },
@@ -48,6 +48,11 @@ const EsquinasCifras = ({ slice }: EsquinasCifrasProps) => {
                             </ul>
                         ))}
                     />
+                )}
+                {isFilled.richText(source) && (
+                    <div className="EsquinasCifras__source">
+                        <PrismicRichText field={source} />
+                    </div>
                 )}
             </Container>
         </section>

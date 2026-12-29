@@ -33,7 +33,7 @@ $coral: #f36767;
             border-color: $white;
         }
     }
-    // Pasa solo cada 3 segundos: el giro es más corto para poder leer.
+    // Pasa solo: el giro es más corto para poder leer.
     @media (prefers-reduced-motion: no-preference) {
         .Counter__strip {
             transition-duration: 1s;
@@ -45,6 +45,20 @@ $coral: #f36767;
             background: transparent;
             &-active {
                 background: $coral;
+            }
+        }
+    }
+    &__source {
+        margin-top: rv(30px, 40px);
+        font-size: rv(14px, 17px);
+        color: #e3e3e3;
+        a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+            transition: color 0.2s;
+            &:hover {
+                color: $coral;
             }
         }
     }

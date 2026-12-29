@@ -40,7 +40,9 @@ export function Block({ items }: { items: Testimonio[] }) {
                             )}
                         </figure>
                         <h3>{item.place}</h3>
-                        <div className="date">{item.date}</div>
+                        {item.date && (
+                            <div className="date">{item.date}</div>
+                        )}
                     </article>
                 ))}
             />

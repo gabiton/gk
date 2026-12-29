@@ -18,6 +18,13 @@
     .container {
         position: relative;
     }
+    &__kicker {
+        font-size: rv(22px, 30px);
+        margin: 0 0 10px;
+        @include responsiveMin("menu-bp") {
+            margin-left: 24px;
+        }
+    }
     &__box {
         background: $blue2;
         color: $white;
@@ -32,6 +39,7 @@
             font-weight: 900;
             line-height: 1.06;
             text-transform: uppercase;
+            text-wrap: balance;
             margin-bottom: rv(20px, 40px);
         }
         p {

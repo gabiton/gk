@@ -10,6 +10,12 @@
       "imageUrl": "",
       "name": "Default",
       "primary": {
+        "kicker": {
+          "type": "Text",
+          "config": {
+            "label": "Volanta (arriba del recuadro)"
+          }
+        },
         "title": {
           "config": {
             "label": "Título"

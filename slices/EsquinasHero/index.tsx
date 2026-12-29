@@ -7,7 +7,7 @@ import { imageUrl } from "@/lib/imageUrl";
 export type EsquinasHeroProps = SliceComponentProps<Content.EsquinasHeroSlice>;
 
 const EsquinasHero = ({ slice }: EsquinasHeroProps) => {
-    const { title, text, desktop_image, mobile_image } = slice.primary;
+    const { kicker, title, text, desktop_image, mobile_image } = slice.primary;
     const desktop = imageUrl(desktop_image, 2000);
     const mobile = imageUrl(mobile_image, 1000) || desktop;
 
@@ -24,6 +24,11 @@ const EsquinasHero = ({ slice }: EsquinasHeroProps) => {
                 </picture>
             )}
             <Container>
+                {kicker && (
+                    <div className="sectionTag EsquinasHero__kicker">
+                        {kicker}
+                    </div>
+                )}
                 <div className="EsquinasHero__box">
                     <h1>{title}</h1>
                     <PrismicRichText field={text} />
